@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3ecdc">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="CITY BLOOM · 城市共益">
+<meta property="og:description" content="深圳公益社交小程序演示：发现公益需求，完成线上微公益，和朋友一起行动。">
+<meta property="og:type" content="website">
+<title>CITY BLOOM · 城市共益</title>
+<meta name="description" content="CITY BLOOM 城市共益：在深圳发现公益需求，和朋友一起完成线上微公益、线下志愿与公益项目支持。这是产品概念演示，所有项目与机构均为模拟数据。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4638'/%3E%3Cpath d='M32 50V27' stroke='%23f6efdc' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M32 34c0-8 5-13 13-13 0 8-5 13-13 13Z' fill='%23f2b544'/%3E%3Cpath d='M32 41c-8 0-13-5-13-13 8 0 13 5 13 13Z' fill='%23e98263'/%3E%3Ccircle cx='32' cy='23' r='4' fill='%23f6efdc'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="city.css">
+<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="v2.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="citySky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bcd9d0"/>
+      <stop offset=".45" stop-color="#dce7cd"/>
+      <stop offset=".76" stop-color="#f4e8c9"/>
+      <stop offset="1" stop-color="#f7dfc4"/>
+    </linearGradient>
+    <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a9d5d1"/>
+      <stop offset=".58" stop-color="#87c5c2"/>
+      <stop offset="1" stop-color="#75b6b4"/>
+    </linearGradient>
+    <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c7d9a6"/>
+      <stop offset="1" stop-color="#a9c78f"/>
+    </linearGradient>
+    <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e99a78"/>
+      <stop offset="1" stop-color="#d8795b"/>
+    </linearGradient>
+    <linearGradient id="roofGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#789b72"/>
+      <stop offset="1" stop-color="#567d5c"/>
+    </linearGradient>
+    <pattern id="mapGrain" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="6" r="1" fill="#665a3c" opacity=".06"/>
+      <circle cx="17" cy="15" r=".8" fill="#665a3c" opacity=".05"/>
+      <circle cx="9" cy="22" r=".7" fill="#665a3c" opacity=".04"/>
+    </pattern>
+    <pattern id="soilGrain" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="3" r=".8" fill="#5b3b25" opacity=".24"/>
+      <circle cx="7" cy="7" r=".7" fill="#5b3b25" opacity=".18"/>
+    </pattern>
+    <pattern id="roofLines" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#fff" stroke-width="1.3" opacity=".13"/>
+    </pattern>
+    <pattern id="waterRipple" width="52" height="28" patternUnits="userSpaceOnUse">
+      <path d="M2 18c8-5 15 5 23 0s15 5 24 0" fill="none" stroke="#e6f4ed" stroke-width="1.2" opacity=".42"/>
+    </pattern>
+    <pattern id="plazaStone" width="34" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0h34v24H0Z" fill="none" stroke="#d5c5a3" stroke-width=".8" opacity=".55"/>
+      <path d="M0 12h34M17 0v12M0 12l17 12M34 12 17 24" fill="none" stroke="#d5c5a3" stroke-width=".55" opacity=".35"/>
+    </pattern>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#3a4a2e" flood-opacity=".16"/>
+    </filter>
+    <filter id="tinyShadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#3a4a2e" flood-opacity=".2"/>
+    </filter>
+
+    <symbol id="i-city" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="M5 20V9.2l5-3.4 5 3.4V20"/><path d="M15 20v-7.2l4 2.4V20"/><path d="M8 11.8h4M8 15.2h4M9.8 20v-2.6h1.4V20"/><circle cx="10" cy="8.5" r=".8"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3.5 5.5 9 3.7l6 2.2 5.5-1.8v14.4L15 20.3l-6-2.2-5.5 1.8V5.5Z"/><path d="M9 3.7v14.4M15 5.9v14.4"/></symbol>
+    <symbol id="i-task" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3.2"/><path d="m8 9 2 2 4-4.2M8 15.5h5"/><path d="m16 14.2.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6.6-1.4Z"/></symbol>
+    <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.7"/><path d="M12 9.3c-1.5 0-2.7-1.5-2.7-3.3S10.5 2.7 12 2.7s2.7 1.5 2.7 3.3S13.5 9.3 12 9.3ZM12 14.7c1.5 0 2.7 1.5 2.7 3.3s-1.2 3.3-2.7 3.3-2.7-1.5-2.7-3.3 1.2-3.3 2.7-3.3ZM9.3 12c0 1.5-1.5 2.7-3.3 2.7S2.7 13.5 2.7 12s1.5-2.7 3.3-2.7S9.3 10.5 9.3 12ZM14.7 12c0-1.5 1.5-2.7 3.3-2.7S21.3 10.5 21.3 12s-1.5 2.7-3.3 2.7-3.3-1.2-3.3-2.7Z"/><path d="M12 14.6V21M12 18.2c2.3 0 4-1.5 4-3.7"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2S4 15.5 4 9.8C4 6.6 6.2 5 8.5 5c1.7 0 3 .9 3.5 2.1C12.5 5.9 13.8 5 15.5 5 17.8 5 20 6.6 20 9.8c0 5.7-8 10.4-8 10.4Z"/><path d="M8.2 11.2h2l1-2.1 1.6 4.5 1.1-2.4h1.8"/></symbol>
+    <symbol id="i-heart-fill" viewBox="0 0 24 24"><path d="M12 20.6S3.5 15.7 3.5 9.7C3.5 6.3 5.9 4.5 8.4 4.5c1.8 0 3.1 1 3.6 2.3.5-1.3 1.8-2.3 3.6-2.3 2.5 0 4.9 1.8 4.9 5.2 0 6-8.5 10.9-8.5 10.9Z"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.3v9.4M9.5 10.1c0-1.4 1.1-2.2 2.5-2.2s2.5.8 2.5 2.1c0 2.8-5 1.3-5 4.1 0 1.3 1.1 2.1 2.5 2.1s2.5-.8 2.5-2.1"/></symbol>
+    <symbol id="i-seed" viewBox="0 0 24 24"><path d="M19.8 4.2C12.3 4 7.3 7.1 6.2 12.8c-.7 3.8 1.9 6.7 5.4 6.3 5.5-.6 8.2-6.2 8.2-14.9Z"/><path d="M4.5 21c1.7-5.6 4.9-9.4 9.4-12"/></symbol>
+    <symbol id="i-material" viewBox="0 0 24 24"><path d="M3.5 8.2 12 3.8l8.5 4.4L12 12.6 3.5 8.2Z"/><path d="M3.5 12.1 12 16.5l8.5-4.4M3.5 15.9 12 20.3l8.5-4.4"/></symbol>
+    <symbol id="i-redflower" viewBox="0 0 24 24"><path d="M12 8.2c-2.2-1.9-4.7-2.4-6.6-1.1-1.5 1.1-1.5 3.3-.1 5.2-1.9 1.7-2.3 4.2-.8 5.6 1.3 1.2 3.5.8 5.4-.6 1.8 2 4.4 2.4 5.8 1 1.4-1.3.9-3.5-.7-5.3 1.9-1.5 2.5-3.5 1.4-5-1-1.4-3.3-1.2-4.4.2Z"/><circle cx="12" cy="12" r="2.4" fill="#f7e2ba" stroke="none"/><path d="M12 15v5" stroke="#f7e2ba" stroke-width="1.4"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M13.4 2.8c.5 3.4-.8 5.2-2.3 6.7-1.4 1.4-2.8 2.8-2.8 5.2a5.6 5.6 0 0 0 11.2 0c0-2.3-1.2-4.6-2.8-6.2-.2 1.7-1.1 2.6-2 2.6 1.6-3.7.2-6.8-1.3-8.3Z"/><path d="M8.2 12.2c-1.3 1.2-2.1 2.7-2.1 4.4a5.9 5.9 0 0 0 3.1 5.2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12A7 7 0 1 0 5 9c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/><circle cx="8" cy="7" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="12" cy="17" r="1.6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.3l3.4 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.3"/><path d="M3.5 19c0-3.1 2.4-5.2 5.5-5.2s5.5 2.1 5.5 5.2"/><circle cx="17" cy="9.4" r="2.4"/><path d="M16 14.4c2.8-.4 4.7 1.4 4.7 4.2"/></symbol>
+    <symbol id="i-online" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2.4"/><path d="M8 20h8M12 16.5V20"/><path d="M8.5 9.2c1.9-1.7 5.1-1.7 7 0M10.4 11.2c1-.9 2.2-.9 3.2 0"/><circle cx="12" cy="13.1" r=".7"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c3.5-1.4 5.7-1.1 8 .8 2.3-1.9 4.5-2.2 8-.8v13c-3.5-1.4-5.7-1.1-8 .8-2.3-1.9-4.5-2.2-8-.8v-13Z"/><path d="M12 6.3v13"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M12 3 2.8 7.5 12 12l9.2-4.5L12 3Z"/><path d="M6 10v5.2c0 1.7 2.7 3.1 6 3.1s6-1.4 6-3.1V10M21.2 7.5v6.2"/><path d="M9.5 12.3v4.5c0 .9 1.1 1.5 2.5 1.5s2.5-.6 2.5-1.5v-4.5"/></symbol>
+    <symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.4"/><path d="M6.2 20c.4-4.2 2.5-6.4 5.8-6.4s5.4 2.2 5.8 6.4"/><path d="M9.8 13.7 8 17.4M14.2 13.7l1.8 3.7"/></symbol>
+    <symbol id="i-elder" viewBox="0 0 24 24"><circle cx="9.5" cy="6.5" r="3.1"/><path d="M6.8 20c.2-4.3 1.5-7 4.4-7 2.1 0 3.2 1.3 3.2 3.5 0 1.4.7 2.5 2 2.5 1 0 1.7-.6 2-1.7M18 4v16M15 20h6"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C9 4 4 8.3 4 14.2c0 3.4 2.7 5.8 5.9 5.8C16 20 20 13.4 20 4Z"/><path d="M4.5 21c2.1-6.4 6.2-10.4 11.5-13"/></symbol>
+    <symbol id="i-org" viewBox="0 0 24 24"><path d="M3.5 20V8.2l8-3.7 8 3.7V20"/><path d="M2 20h20M8 20v-4.4a4 4 0 0 1 8 0V20"/><path d="M8 9.3h.1M16 9.3h.1"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 21s7.5-3.3 7.5-9.4V5.5L12 2.8 4.5 5.5v6.1C4.5 17.7 12 21 12 21Z"/><path d="m8.5 11.5 2.2 2.2 4.6-4.8"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2.5c.8 5.3 4.2 8.7 9.5 9.5-5.3.8-8.7 4.2-9.5 9.5-.8-5.3-4.2-8.7-9.5-9.5 5.3-.8 8.7-4.2 9.5-9.5Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7.6a4 4 0 0 1 8 0V10"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3v12H4v-12Z"/><circle cx="12" cy="13" r="3.7"/></symbol>
+    <symbol id="i-envelope" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M19 14.5V20H4V5h5.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 10.5V17M12 7.4v.1"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v5M16 3v5"/><path d="M8 14h.1M12 14h.1M16 14h.1M8 17.2h.1M12 17.2h.1"/></symbol>
+    <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2.8S5.8 9.7 5.8 14a6.2 6.2 0 0 0 12.4 0c0-4.3-6.2-11.2-6.2-11.2Z"/><path d="M9.3 14.5c.2 1.5 1.1 2.4 2.5 2.7"/></symbol>
+    <symbol id="i-basket" viewBox="0 0 24 24"><path d="M4 9.5h16l-1.2 9a2 2 0 0 1-2 1.7H7.2a2 2 0 0 1-2-1.7L4 9.5Z"/><path d="m8 9.5 2.5-5M16 9.5l-2.5-5M9 13v3M15 13v3M12 13v3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3 6.1-.9L12 3Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 4.7 4.6L19.7 6.6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M8.5 14.2c1.7 2 5.3 2 7 0M9 9.5h.1M15 9.5h.1"/></symbol>
+    <symbol id="i-cat" viewBox="0 0 24 24"><path d="M5.5 10 4 4.8l4.4 2.6M18.5 10 20 4.8l-4.4 2.6"/><path d="M5.2 12.5a6.8 6.8 0 0 1 13.6 0c0 4.1-3 7.3-6.8 7.3s-6.8-3.2-6.8-7.3Z"/><path d="M9 13.5h.1M15 13.5h.1M10.5 16.3c.8.6 2.2.6 3 0"/></symbol>
+    <symbol id="i-garden" viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5M9 9.5h.1M15 9.5h.1"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M7 14c-2.4-1.2-3.2-4-1.5-6 .8-1 2-1.5 3.2-1.3C9.5 4.6 10.6 3.5 12 3.5s2.5 1.1 3.3 3.2c1.2-.2 2.4.3 3.2 1.3 1.7 2 .9 4.8-1.5 6-1.3.6-2.9.8-5 .8s-3.7-.2-5-.8Z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.2 9.8a5.8 5.8 0 0 1 11.6 0c0 6 2.2 6.6 2.2 6.6H4s2.2-.6 2.2-6.6Z"/><path d="M9.5 19.4a2.7 2.7 0 0 0 5 0"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <header class="topbar" id="topbar">
+    <button class="brand" type="button" data-view="city" aria-label="CITY BLOOM 城市共益 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 42 42">
+          <path d="M8 36V16l13-9 13 9v20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M21 36V25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M21 29c0-5 3-8 8-8 0 5-3 8-8 8Z" fill="#e98263"/>
+          <path d="M21 32c-5 0-8-3-8-8 5 0 8 3 8 8Z" fill="#f2b544"/>
+          <circle cx="21" cy="21" r="2.4" fill="#f6efdc"/>
+        </svg>
+      </span>
+      <span class="brand-type"><b>CITY BLOOM</b><em>城市共益</em></span>
+      <span class="demo-chip">演示版</span>
+    </button>
+
+    <div class="top-context" aria-hidden="true">
+      <span class="live-dot"></span>
+      <span>深圳 · 今日有 <b id="cityNeedCount">23</b> 个公益需求</span>
+    </div>
+
+    <div class="top-actions">
+      <button class="location-pill top-location" type="button" data-view="city" title="当前城市">
+        <span class="loc-dot"></span>
+        <span class="loc-copy"><b>深圳 · 南山区</b><em>28° · 多云</em></span>
+        <svg class="chev"><use href="#i-chevron"/></svg>
+      </button>
+      <button class="level-pill" type="button" data-view="home" title="我的家园等级">
+        <span class="level-orb" id="levelOrb">4</span>
+        <span class="level-copy"><b id="cityLevelLabel">Lv.4 · 小芽的花园</b><em id="cityXpLabel">1,300 / 1,800 家园经验</em></span>
+      </button>
+      <button class="stat-pill streak-pill" type="button" data-view="me" title="连续参与公益天数">
+        <svg><use href="#i-flame"/></svg><b id="streakValue">6</b><span>天</span>
+      </button>
+      <div class="resource-cluster" aria-label="我的游戏资源">
+        <button class="res-pill" type="button" id="coinBtn" title="金币：用于家园建设">
+          <span class="res-ico coin"><svg><use href="#i-coin"/></svg></span><b id="coinValue">860</b>
+        </button>
+        <button class="res-pill" type="button" data-view="home" title="种子：在菜地种植">
+          <span class="res-ico seed"><svg><use href="#i-seed"/></svg></span><b id="seedValue">8</b>
+        </button>
+        <button class="res-pill" type="button" id="materialBtn" title="建筑材料：升级家园设施">
+          <span class="res-ico material"><svg><use href="#i-material"/></svg></span><b id="materialValue">28</b>
+        </button>
+      </div>
+      <button class="redflower-btn" type="button" id="redflowerBtn" title="小红花 · 腾讯公益生态入口">
+        <span class="redflower-art"><svg><use href="#i-redflower"/></svg></span>
+        <span class="redflower-copy"><b>小红花</b><em>待正式接入</em></span>
+        <span class="redflower-count" id="redflowerValue">12</span>
+      </button>
+      <div class="profile-wrap">
+        <button class="avatar" type="button" id="avatarBtn" aria-haspopup="menu" aria-expanded="false" aria-label="打开个人菜单">
+          <span class="avatar-sprout" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="15" fill="#f3d498"/><path d="M24 12V5M24 8c5-1 8 1 9 5-5 1-8-1-9-5ZM24 10c-4-2-7 0-8 4 4 1 7-1 8-4Z" fill="#6f986e"/><circle cx="18.5" cy="25" r="1.4" fill="#315343"/><circle cx="29.5" cy="25" r="1.4" fill="#315343"/><path d="M20 31c2.4 2 5.6 2 8 0" fill="none" stroke="#315343" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <i class="online-dot"></i>
+        </button>
+        <div class="profile-menu" id="profileMenu" hidden>
+          <div class="pm-head"><span class="pm-avatar">芽</span><div><b>小芽</b><em>深圳 · 一平方米阅读小队</em></div></div>
+          <div class="pm-progress"><span id="pmProgress"></span></div>
+          <p class="pm-note" id="pmNote">距离下一家园等级还差 500 经验</p>
+          <button type="button" class="pm-item" data-view="me">我的公益档案</button>
+          <button type="button" class="pm-item" data-action="about">关于 CITY BLOOM</button>
+          <button type="button" class="pm-item" data-action="trust">数据与公益说明</button>
+          <button type="button" class="pm-item danger" data-action="reset">重置演示数据</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+    <!-- 城市地图 -->
+    <section class="view view-map is-active" id="view-city" aria-label="深圳公益地图">
+      <div class="map-shell city-map-shell">
+        <div class="map-canvas" id="mapCanvas">
+          <div class="map-world" id="mapWorld"></div>
+          <div class="map-vignette" aria-hidden="true"></div>
+        </div>
+
+        <div class="city-map-head">
+          <p class="eyebrow"><span class="live-dot"></span> 深圳 · 10 个区 · 公益需求实时地图</p>
+          <h1>在深圳，<br><em>每一个需要都能被看见。</em></h1>
+          <p>点开一个区，看看附近正在发生什么。也可以只花 5 分钟，帮一个具体的人。</p>
+        </div>
+
+        <div class="city-pulse" id="cityPulse">
+          <span><b>1,284</b> 人本周参与</span><i></i><span><b>23</b> 个项目有新进展</span>
+        </div>
+
+        <div class="map-controls">
+          <label class="map-search" for="mapSearch">
+            <svg><use href="#i-search"/></svg>
+            <input id="mapSearch" type="search" placeholder="搜索区域、项目或公益需求" autocomplete="off">
+            <button type="button" id="mapSearchClear" aria-label="清除搜索" hidden><svg><use href="#i-close"/></svg></button>
+          </label>
+          <div class="map-filter-row" id="mapFilterRow" role="group" aria-label="公益类型筛选">
+            <button class="filter-chip is-active" type="button" data-type="all">全部</button>
+            <button class="filter-chip" type="button" data-type="education">教育儿童</button>
+            <button class="filter-chip" type="button" data-type="elder">长者关怀</button>
+            <button class="filter-chip" type="button" data-type="environment">环境保护</button>
+            <button class="filter-chip" type="button" data-type="community">社区建设</button>
+            <button class="filter-chip" type="button" data-type="accessibility">无障碍</button>
+            <button class="filter-chip" type="button" data-type="donation">公益募捐</button>
+          </div>
+          <div class="map-filter-meta">
+            <button class="online-toggle" type="button" id="onlineToggle" aria-pressed="false">
+              <span class="toggle-track"><i></i></span>
+              只看可线上参与
+            </button>
+            <span class="map-result-count" id="mapResultCount">10 个公益项目</span>
+          </div>
+        </div>
+
+        <div class="map-daily-rec" id="dailyRecCard"></div>
+
+        <div class="map-legend" aria-hidden="true">
+          <span><i class="legend-dot education"></i>教育儿童</span>
+          <span><i class="legend-dot elder"></i>长者关怀</span>
+          <span><i class="legend-dot environment"></i>环境保护</span>
+          <span><i class="legend-dot community"></i>社区建设</span>
+        </div>
+
+        <div class="map-foot">
+          <div class="explore-hint" id="exploreHint"><span class="drag-icon">✥</span><span>拖动地图 · 点击行政区或项目</span></div>
+          <div class="map-zoom">
+            <button type="button" id="zoomOut" aria-label="缩小地图"><svg><use href="#i-minus"/></svg></button>
+            <span id="zoomLabel">100%</span>
+            <button type="button" id="zoomIn" aria-label="放大地图"><svg><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+
+        <aside class="mission-panel district-panel" id="missionPanel" aria-live="polite"></aside>
+        <div class="map-mobile-hint"><svg><use href="#i-pin"/></svg> 点击行政区或项目，看看需要什么</div>
+      </div>
+    </section>
+
+    <!-- 小队 -->
+    <section class="view view-team" id="view-team" aria-label="好友小队">
+      <div class="page-wrap team-page" id="teamPage"></div>
+    </section>
+
+    <!-- 家园 -->
+    <section class="view view-city" id="view-home" aria-label="我的家园">
+      <div class="city-shell">
+        <div class="city-scene" id="cityScene" aria-label="小芽的等距视角家园"></div>
+        <div class="city-atmosphere" aria-hidden="true">
+          <div class="city-cloud c1"></div><div class="city-cloud c2"></div><div class="city-cloud c3"></div>
+        </div>
+
+        <div class="city-heading">
+          <p class="city-kicker"><span class="live-dot"></span> 深圳 · 梧桐里 · 我的家园 · 18°</p>
+          <h1>小芽的家园，<br><em>正在生长。</em></h1>
+          <p>完成被机构采纳的公益行动，小屋、菜地和街区就会多长出一块新的空间。</p>
+          <div class="city-unlocked-row"><span><i></i>已解锁 <b id="cityUnlockedCount">7</b> 处</span><span class="u-dot">·</span><span>今日 <b id="cityTodayCount">0/3</b></span><span class="u-dot">·</span><span>再 <b id="cityXpRemaining">500</b> 经验升级</span></div>
+        </div>
+
+        <button class="home-garden-chip" type="button" data-action="open-garden">
+          <span class="home-garden-icon"><svg><use href="#i-flower"/></svg></span>
+          <span><b>我的菜地</b><em>5 株植物正在生长</em></span>
+          <svg class="chip-arrow"><use href="#i-arrow"/></svg>
+        </button>
+
+        <div class="city-goal-chip" id="cityGoalChip"></div>
+        <aside class="city-inspector" id="cityInspector" aria-live="polite"></aside>
+        <div class="city-today-card" id="cityTodayCard"></div>
+
+        <div class="city-tools" aria-hidden="false">
+          <button class="city-tool" type="button" id="cityCenterBtn" title="回到家园中心"><svg><use href="#i-target"/></svg></button>
+          <button class="city-tool" type="button" id="cityHelpBtn" title="家园怎么玩"><svg><use href="#i-info"/></svg></button>
+        </div>
+
+        <div class="city-footnote">
+          <span class="mini-split"><i></i> 虚拟家园进度独立于现实公益项目</span>
+          <button type="button" data-action="trust">了解数据区别 <svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="city-mobile-hint"><svg><use href="#i-pin"/></svg> 点击建筑，或去菜地看看</div>
+      </div>
+    </section>
+
+    <!-- 我的菜地（家园子页面） -->
+    <section class="view view-garden" id="view-garden" aria-label="我的菜地">
+      <div class="page-wrap garden-page">
+        <div class="page-head garden-head">
+          <div>
+            <button class="subview-back" type="button" data-view="home"><svg><use href="#i-chevron"/></svg> 返回家园</button>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 小芽的菜地</p>
+            <h1>好好照顾一株花，<br><em>也好好照顾这份善意。</em></h1>
+          </div>
+          <div class="garden-stats" id="gardenStats"></div>
+        </div>
+
+        <div class="garden-layout">
+          <div class="garden-stage">
+            <div class="garden-sky" aria-hidden="true">
+              <span class="g-cloud g1"></span><span class="g-cloud g2"></span><span class="g-cloud g3"></span>
+              <span class="g-sun"></span>
+              <span class="g-bird">⌄</span><span class="g-bird b2">⌄</span>
+              <span class="garden-skyline"></span>
+            </div>
+            <div class="garden-sign">
+              <span class="sign-pin"></span>
+              <div><b>小芽的屋顶菜地</b><em>梧桐里 · 3 楼 · 东南角</em></div>
+              <span class="garden-weather"><svg><use href="#i-sun"/></svg> 18°</span>
+            </div>
+            <div class="terrace">
+              <div class="string-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="farm-grid" id="farmGrid"></div>
+              <div class="terrace-deco" aria-hidden="true">
+                <span class="watering-can">◒</span>
+                <span class="pot pot-a"></span><span class="pot pot-b"></span><span class="pot pot-c"></span>
+              </div>
+            </div>
+            <div class="garden-caption"><span class="cap-dot"></span><p>这里的每一朵花，都来自被确认为真实公益参与的行动。</p></div>
+          </div>
+
+          <aside class="garden-side">
+            <div class="seed-panel">
+              <div class="side-title"><div><p class="eyebrow">种子口袋</p><h2>种子背包</h2></div><span class="count-chip" id="seedTotal">8 颗</span></div>
+              <p class="side-help" id="seedHelp">选择一颗种子，再点击菜地里的空地。</p>
+              <div class="seed-list" id="seedList"></div>
+            </div>
+            <div class="plot-panel" id="plotPanel"></div>
+            <div class="farm-tip"><svg><use href="#i-sparkle"/></svg><p><b>小提示</b>浇水 3 次就能让花盛开。收获后会收进植物图鉴，并带回金币。</p></div>
+          </aside>
+        </div>
+
+        <div class="seedbook" id="seedbook"></div>
+      </div>
+    </section>
+
+    <!-- 我的 -->
+    <section class="view view-impact" id="view-me" aria-label="我的公益档案">
+      <div class="page-wrap impact-page" id="mePage"></div>
+    </section>
+  </main>
+
+  <nav class="mini-nav" aria-label="底部导航">
+    <button class="is-active" type="button" data-view="city"><svg><use href="#i-map"/></svg><span>城市</span><i class="nav-dot" id="mapNavDot"></i></button>
+    <button type="button" data-view="team"><svg><use href="#i-users"/></svg><span>小队</span><i class="nav-dot" id="teamNavDot"></i></button>
+    <button type="button" data-view="home"><svg><use href="#i-garden"/></svg><span>家园</span></button>
+    <button type="button" data-view="me"><svg><use href="#i-smile"/></svg><span>我的</span><i class="nav-dot" id="meNavDot"></i></button>
+  </nav>
+</div>
+
+<div class="overlay" id="modalOverlay" hidden>
+  <div class="overlay-scrim" data-close-modal></div>
+  <div class="modal-shell" id="modalShell" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+</div>
+
+<div class="toast-region" id="toastRegion" aria-live="polite"></div>
+<div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
