@@ -4,6 +4,10 @@
 
 当前版本是四页结构：**城市 / 小队 / 家园 / 我的**。所有页面均为简体中文，只有品牌名 `CITY BLOOM`、等级缩写 `Lv.` 和微信 / QQ 平台名保留拉丁字母。
 
+## 产品方案页
+
+- 产品方案：`proposal.html`（含完整产品说明、功能展示与在线 Demo 入口）
+
 ## 在线预览
 
 - GitHub Pages：https://elugnydw.github.io/city-bloom/
