@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3ecdc">
+<meta name="description" content="CITY BLOOM 城市共益：一份关于城市公益参与方式的产品方案。">
+<meta name="robots" content="noindex,nofollow">
+<title>CITY BLOOM 城市共益 · 产品方案</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4638'/%3E%3Cpath d='M32 50V27' stroke='%23f6efdc' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M32 34c0-8 5-13 13-13 0 8-5 13-13 13Z' fill='%23f2b544'/%3E%3Cpath d='M32 41c-8 0-13-5-13-13 8 0 13 5 13 13Z' fill='%23e98263'/%3E%3Ccircle cx='32' cy='23' r='4' fill='%23f6efdc'/%3E%3C/svg%3E">
+<style>
+/* =========================================================
+   CITY BLOOM · 产品方案
+   ========================================================= */
+:root{
+  --paper:#f8f2e6;
+  --paper-2:#f3ead8;
+  --paper-3:#fffaf0;
+  --forest:#1d4638;
+  --forest-2:#2d5a47;
+  --leaf:#6d9475;
+  --leaf-2:#91ad7f;
+  --clay:#d67957;
+  --clay-deep:#a95138;
+  --sun:#e8b95b;
+  --sun-soft:#f2d38d;
+  --ink:#253a2d;
+  --ink-2:#3d5044;
+  --ink-3:#6b7267;
+  --ink-4:#96998a;
+  --line:rgba(29,70,56,.13);
+  --line-2:rgba(29,70,56,.22);
+  --serif:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --display:"Avenir Next","PingFang SC","Hiragino Sans GB",sans-serif;
+  --shadow:0 26px 60px rgba(43,54,33,.12);
+  --shadow-soft:0 12px 32px rgba(43,54,33,.08);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:15px;line-height:1.9;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background-image:
+    radial-gradient(900px 500px at 8% 2%,rgba(214,121,87,.08),transparent 60%),
+    radial-gradient(800px 500px at 92% 12%,rgba(109,148,117,.12),transparent 62%),
+    radial-gradient(900px 600px at 50% 100%,rgba(232,185,91,.08),transparent 66%);
+  background-attachment:fixed;
+}
+::selection{background:rgba(214,121,87,.22)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit}
+em{font-style:normal}
+h1,h2,h3,h4,p{margin:0}
+ul,ol{margin:0;padding:0}
+li{list-style:none}
+.wrap{width:min(1240px,calc(100% - 56px));margin:0 auto}
+.serif{font-family:var(--serif)}
+.muted{color:var(--ink-3)}
+.small{font-size:12px;line-height:1.7}
+.topline{width:100%;height:4px;background:linear-gradient(90deg,var(--clay),var(--sun),var(--leaf),var(--forest))}
+
+/* header */
+.site-head{
+  position:sticky;top:0;z-index:80;height:66px;display:flex;align-items:center;
+  background:rgba(248,242,230,.88);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px) saturate(1.15);
+}
+.site-head .wrap{display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brand-mark{width:36px;height:36px;border-radius:11px;background:#e7efdc;border:1px solid var(--line);display:grid;place-items:center;color:var(--forest);transform:rotate(-2deg)}
+.brand-mark svg{width:26px;height:26px}
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-text b{font-family:var(--display);font-size:13px;letter-spacing:.13em;font-weight:850}
+.brand-text span{font-family:var(--serif);font-size:10px;color:var(--ink-3);letter-spacing:.12em;margin-top:4px}
+.top-nav{display:flex;align-items:center;gap:22px;margin-left:auto;font-size:12px;color:var(--ink-3)}
+.top-nav a{position:relative;padding:4px 0;transition:color .2s}
+.top-nav a:hover{color:var(--forest)}
+.top-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1px;background:var(--clay);transition:right .25s}
+.top-nav a:hover::after{right:0}
+.top-actions{display:flex;align-items:center;gap:8px;margin-left:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:10px 15px;border:1px solid transparent;font-size:12px;font-weight:700;line-height:1;transition:transform .2s,background .2s,border-color .2s,color .2s;cursor:pointer;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-primary{background:var(--forest);color:var(--paper-3);box-shadow:0 7px 16px rgba(29,70,56,.16)}
+.btn-primary:hover{background:var(--forest-2)}
+.btn-clay{background:var(--clay);color:var(--paper-3);box-shadow:0 7px 16px rgba(214,121,87,.2)}
+.btn-clay:hover{background:var(--clay-deep)}
+.btn-ghost{border-color:var(--line-2);background:rgba(255,250,240,.55);color:var(--ink-2)}
+.btn-ghost:hover{background:var(--paper-3);border-color:var(--forest)}
+.btn-sm{padding:8px 11px;font-size:11px;border-radius:8px}
+
+/* hero */
+.hero{padding:52px 0 54px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center}
+.hero-copy{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-3);font-weight:750}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--clay)}
+.hero h1{font-family:var(--serif);font-size:clamp(44px,5.25vw,72px);line-height:1.08;letter-spacing:-.04em;font-weight:700;margin-top:17px;color:var(--forest)}
+.hero h1 em{color:var(--clay);font-weight:600}
+.hero-intro{max-width:520px;font-size:14.5px;line-height:1.95;color:var(--ink-2);margin-top:22px}
+.hero-intro b{color:var(--forest);font-weight:750}
+.hero-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:28px}
+.hero-actions .btn{padding:13px 18px;font-size:12px}
+.hero-stats{display:flex;gap:26px;margin-top:35px;padding-top:18px;border-top:1px solid var(--line)}
+.hero-stats div{display:flex;flex-direction:column;gap:2px}
+.hero-stats b{font-family:var(--display);font-size:20px;letter-spacing:-.03em;color:var(--forest)}
+.hero-stats span{font-size:10px;color:var(--ink-3)}
+.hero-visual{position:relative;z-index:1}
+.hero-frame{position:relative;padding:10px;border-radius:24px;background:rgba(255,250,240,.7);border:1px solid rgba(255,255,255,.72);box-shadow:var(--shadow);transform:rotate(-1.25deg)}
+.hero-frame::before{content:"";position:absolute;inset:-22px -18px auto auto;width:150px;height:150px;border:1px solid rgba(214,121,87,.24);border-radius:50%;z-index:-1}
+.hero-frame img{border-radius:16px;width:100%}
+.hero-tag{position:absolute;right:18px;bottom:-15px;background:var(--forest);color:var(--paper-3);font-size:9px;letter-spacing:.12em;padding:7px 10px;border-radius:7px;box-shadow:0 8px 18px rgba(29,70,56,.18)}
+.hero-note{position:absolute;left:-14px;top:22px;background:var(--paper-3);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:9px;color:var(--ink-3);box-shadow:var(--shadow-soft);transform:rotate(2deg)}
+.hero-note b{color:var(--clay-deep)}
+.hero-side-note{display:flex;gap:10px;align-items:center;margin-top:23px;font-size:10px;color:var(--ink-4)}
+.hero-side-note i{width:5px;height:5px;border-radius:50%;background:var(--leaf);display:inline-block}
+
+/* layout */
+.layout{display:grid;grid-template-columns:196px minmax(0,1fr);gap:54px;padding:20px 0 92px}
+.sidebar{position:relative}
+.sidebar-inner{position:sticky;top:94px}
+.side-label{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-4);margin-bottom:11px}
+.side-nav{display:flex;flex-direction:column;gap:2px}
+.side-nav a{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:7px;font-size:11px;color:var(--ink-3);border-left:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.side-nav a span{font-family:var(--serif);font-size:10px;color:var(--ink-4);width:17px;flex:0 0 auto}
+.side-nav a:hover{background:rgba(255,250,240,.6);color:var(--ink)}
+.side-nav a.is-active{background:rgba(255,250,240,.8);color:var(--forest);border-left-color:var(--clay);font-weight:750}
+.side-nav a.is-active span{color:var(--clay-deep)}
+.side-note{margin-top:22px;padding:12px;border:1px dashed var(--line-2);border-radius:10px;font-size:10px;line-height:1.75;color:var(--ink-3);background:rgba(255,250,240,.35)}
+.side-note b{color:var(--ink-2)}
+.content{min-width:0}
+.mobile-toc{display:none}
+
+/* section framing */
+.chapter{padding:64px 0 0;border-top:1px solid var(--line);margin-top:46px}
+.chapter:first-child{margin-top:0;border-top:0;padding-top:6px}
+.chapter-head{display:grid;grid-template-columns:88px minmax(0,1fr);gap:20px;align-items:start;margin-bottom:27px}
+.chapter-no{font-family:var(--serif);font-size:48px;line-height:1;color:rgba(29,70,56,.18);letter-spacing:-.05em}
+.chapter-kicker{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--clay-deep);font-weight:750;margin-bottom:7px}
+.chapter h2{font-family:var(--serif);font-size:clamp(28px,3.4vw,40px);line-height:1.18;letter-spacing:-.035em;font-weight:700;color:var(--forest)}
+.chapter h2 em{color:var(--clay)}
+.lead{font-size:16px;line-height:1.9;color:var(--ink-2);max-width:780px}
+.lead b{color:var(--forest)}
+.section-sub{display:flex;align-items:center;gap:9px;margin:28px 0 12px;font-size:13px;font-weight:750;color:var(--forest)}
+.section-sub::before{content:"";width:16px;height:1px;background:var(--clay)}
+.prose{max-width:800px;font-size:14px;line-height:1.95;color:var(--ink-2)}
+.prose + .prose{margin-top:12px}
+.prose strong{color:var(--ink);font-weight:750}
+.prose em{color:var(--clay-deep)}
+.tiny-caps{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);font-weight:750}
+
+/* cards */
+.card{background:rgba(255,250,240,.7);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
+.card h3{font-family:var(--serif);font-size:19px;line-height:1.4;color:var(--forest)}
+.card p{font-size:13px;line-height:1.85;color:var(--ink-3);margin-top:7px}
+.card-tag{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--clay-deep);font-weight:750}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.card.forest{background:var(--forest);border-color:var(--forest);color:var(--paper-3)}
+.card.forest h3{color:var(--paper-3)}
+.card.forest p{color:rgba(255,250,240,.65)}
+.card.forest .card-tag{color:var(--sun-soft)}
+.card.clay{background:#fbf0e6;border-color:rgba(214,121,87,.2)}
+.card.sage{background:#eff2e5;border-color:rgba(109,148,117,.18)}
+.card.sun{background:#fbf3df;border-color:rgba(232,185,91,.23)}
+
+/* feature split */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:40px;align-items:center;margin-top:22px}
+.feature.reverse{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)}
+.feature.reverse .feature-copy{order:2}
+.feature.reverse .feature-visual{order:1}
+.feature-copy{max-width:440px}
+.feature-copy h3{font-family:var(--serif);font-size:26px;line-height:1.3;color:var(--forest);margin-top:7px}
+.feature-copy p{font-size:13.5px;line-height:1.95;color:var(--ink-3);margin-top:12px}
+.feature-list{display:flex;flex-direction:column;gap:7px;margin-top:15px}
+.feature-list li{display:flex;gap:7px;align-items:flex-start;font-size:12px;color:var(--ink-2);line-height:1.65}
+.feature-list li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--leaf);margin-top:7px;flex:0 0 auto}
+.figure{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow-soft);background:#e8e1d2;cursor:zoom-in}
+.figure img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.figure:hover img{transform:scale(1.018)}
+.figure figcaption{position:absolute;left:10px;bottom:9px;background:rgba(29,70,56,.84);color:rgba(255,250,240,.92);font-size:8px;letter-spacing:.08em;padding:5px 8px;border-radius:5px;backdrop-filter:blur(8px)}
+.figure.plain{cursor:default;box-shadow:var(--shadow-soft)}
+.figure.plain:hover img{transform:none}
+.figure-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.figure-pair .figure{border-radius:12px}
+.figure-pair .figure figcaption{font-size:7px;left:7px;bottom:7px;padding:4px 6px}
+.shot-note{font-size:10px;line-height:1.6;color:var(--ink-4);margin-top:8px;display:flex;gap:5px;align-items:flex-start}
+.shot-note::before{content:"↳";color:var(--clay);flex:0 0 auto}
+
+/* numbered need */
+.need{display:grid;grid-template-columns:54px minmax(0,1fr);gap:18px;padding:27px 0;border-top:1px solid var(--line)}
+.need:first-of-type{border-top:0;padding-top:12px}
+.need-no{width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-family:var(--serif);font-size:14px;color:var(--clay-deep);background:rgba(255,250,240,.55)}
+.need-body h3{font-family:var(--serif);font-size:24px;line-height:1.4;color:var(--forest)}
+.need-body > p{font-size:13.5px;line-height:1.9;color:var(--ink-3);margin-top:6px;max-width:720px}
+.need-body .feature-list{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:5px 16px}
+.need-body .feature-list li{font-size:11.5px}
+
+/* status chain */
+.status-chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
+.status-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:99px;border:1px solid var(--line);background:rgba(255,250,240,.7);font-size:10px;color:var(--ink-2);white-space:nowrap}
+.status-chip.done{background:#eef3e5;border-color:rgba(109,148,117,.25);color:#4d7257}
+.status-chip.now{background:#fbf0da;border-color:rgba(232,185,91,.35);color:#8a681f}
+.status-chip.final{background:var(--forest);border-color:var(--forest);color:var(--paper-3)}
+.chain-arrow{color:var(--ink-4);font-size:11px}
+.status-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:9px;font-size:9px;color:var(--ink-4)}
+.status-legend span{display:inline-flex;align-items:center;gap:4px}
+.status-legend i{width:6px;height:6px;border-radius:50%;display:inline-block}
+
+/* callouts */
+.callout{margin-top:17px;padding:16px 18px;border-radius:14px;background:rgba(255,250,240,.65);border:1px solid var(--line);border-left:3px solid var(--clay)}
+.callout.forest{background:var(--forest);border-color:var(--forest);border-left-color:var(--sun);color:var(--paper-3)}
+.callout.forest p{color:rgba(255,250,240,.72)}
+.callout.sage{background:#eff2e5;border-left-color:var(--leaf)}
+.callout.sun{background:#fbf3df;border-left-color:var(--sun)}
+.callout .callout-k{font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--clay-deep);margin-bottom:4px}
+.callout.forest .callout-k{color:var(--sun-soft)}
+.callout p{font-size:12px;line-height:1.8;color:var(--ink-2)}
+.callout.forest p{color:rgba(255,250,240,.72)}
+.callout strong{color:inherit;font-weight:800}
+.callout.forest strong{color:var(--sun-soft)}
+
+/* mechanism map */
+.mechanism-map{margin-top:22px;padding:22px;border-radius:18px;background:var(--forest);color:var(--paper-3);box-shadow:0 18px 40px rgba(29,70,56,.14)}
+.map-row{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;align-items:stretch}
+.map-step{position:relative;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 10px;background:rgba(255,255,255,.05)}
+.map-step:not(:last-child)::after{content:"→";position:absolute;right:-7px;top:50%;transform:translateY(-50%);color:var(--sun);font-size:11px;z-index:2}
+.map-step span{display:block;font-size:7px;letter-spacing:.13em;color:rgba(255,250,240,.42);text-transform:uppercase}
+.map-step b{display:block;font-family:var(--serif);font-size:14px;margin-top:3px;color:var(--sun-soft);font-weight:600}
+.map-step em{display:block;font-size:8px;line-height:1.55;color:rgba(255,250,240,.48);font-style:normal;margin-top:4px}
+.map-support{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.1);font-size:9px;color:rgba(255,250,240,.5)}
+.map-support span{padding:4px 7px;border:1px solid rgba(255,255,255,.1);border-radius:99px}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:13px;background:rgba(255,250,240,.55)}
+table{width:100%;border-collapse:collapse;font-size:11.5px;line-height:1.65;min-width:620px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);font-weight:800;background:rgba(29,70,56,.035);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td b{color:var(--ink);font-weight:750}
+td .pill{display:inline-block;padding:2px 6px;border-radius:99px;background:#eef3e5;color:#4d7257;font-size:9px;margin:1px 2px 1px 0}
+td .pill.warn{background:#fbf0da;color:#8a681f}
+td .pill.clay{background:#f8e5d9;color:var(--clay-deep)}
+
+/* team + home visual strip */
+.shot-wall{display:grid;grid-template-columns:1.2fr .8fr;gap:10px;margin-top:14px}
+.shot-wall .figure{height:100%}
+.shot-wall .figure img{height:100%;object-fit:cover;object-position:top center}
+
+/* demo */
+.demo-band{margin-top:58px;border-radius:24px;background:var(--forest);color:var(--paper-3);padding:34px;position:relative;overflow:hidden;box-shadow:0 22px 50px rgba(29,70,56,.16)}
+.demo-band::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.1);right:-180px;top:-200px}
+.demo-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;position:relative;z-index:1;flex-wrap:wrap}
+.demo-head h2{font-family:var(--serif);font-size:clamp(28px,3vw,38px);line-height:1.2;color:var(--paper-3)}
+.demo-head h2 em{color:var(--sun-soft)}
+.demo-head p{font-size:12px;line-height:1.8;color:rgba(255,250,240,.6);margin-top:8px;max-width:530px}
+.demo-actions{display:flex;gap:6px;flex-wrap:wrap}
+.demo-actions .btn-ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:var(--paper-3)}
+.demo-actions .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}
+.demo-frame{margin-top:22px;border:1px solid rgba(255,255,255,.15);border-radius:15px;overflow:hidden;background:#f8f2e6;position:relative;z-index:1}
+.demo-frame iframe{display:block;width:100%;height:840px;border:0;background:#f8f2e6}
+.demo-note{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:11px;position:relative;z-index:1;font-size:9px;color:rgba(255,250,240,.42)}
+.demo-note a{text-decoration:underline;text-underline-offset:3px}
+.demo-note a:hover{color:var(--sun-soft)}
+
+/* summary */
+.summary{padding:72px 0 80px;text-align:center;border-top:1px solid var(--line);margin-top:58px}
+.summary .eyebrow{justify-content:center}
+.summary .eyebrow::before{display:none}
+.summary h2{font-family:var(--serif);font-size:clamp(34px,4.4vw,54px);line-height:1.3;letter-spacing:-.04em;color:var(--forest);margin-top:17px;max-width:900px;margin-left:auto;margin-right:auto}
+.summary h2 em{color:var(--clay)}
+.summary p{max-width:620px;margin:17px auto 0;font-size:13.5px;line-height:1.9;color:var(--ink-3)}
+.summary .signature{margin-top:28px;font-family:var(--serif);font-size:15px;color:var(--ink-2)}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line);padding:30px 0 38px}
+.foot-row{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.foot-brand{display:flex;align-items:center;gap:9px}
+.foot-brand .brand-mark{width:30px;height:30px;border-radius:8px}
+.foot-brand .brand-mark svg{width:21px;height:21px}
+.foot-brand b{font-family:var(--display);font-size:11px;letter-spacing:.13em}
+.foot-brand span{font-size:8px;color:var(--ink-4);display:block;margin-top:2px}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap;font-size:10px;color:var(--ink-3)}
+.foot-links a:hover{color:var(--forest)}
+.foot-note{font-size:9px;line-height:1.7;color:var(--ink-4);max-width:520px;margin-top:12px}
+.foot-meta{font-size:9px;color:var(--ink-4);text-align:right}
+.foot-meta b{color:var(--ink-2)}
+
+/* floating */
+.backtop{position:fixed;right:22px;bottom:22px;z-index:70;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);background:rgba(255,250,240,.9);color:var(--forest);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;backdrop-filter:blur(10px);cursor:pointer}
+.backtop.show{opacity:1;pointer-events:auto}
+.backtop:hover{transform:translateY(-2px)}
+.backtop svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(20,32,25,.86);display:none;align-items:center;justify-content:center;padding:28px;backdrop-filter:blur(10px)}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1400px,94vw);max-height:90vh;width:auto;height:auto;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.lightbox button{position:absolute;right:20px;top:18px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.lightbox .lb-caption{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.55);font-size:10px;letter-spacing:.06em;white-space:nowrap}
+
+/* reveal */
+.js .reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .figure img,.btn{transition:none}
+}
+
+/* responsive */
+@media (max-width:1080px){
+  .hero .wrap{grid-template-columns:1fr .9fr;gap:30px}
+  .layout{grid-template-columns:176px minmax(0,1fr);gap:34px}
+  .top-nav{gap:14px}
+  .feature{gap:24px}
+}
+@media (max-width:900px){
+  .wrap{width:calc(100% - 36px)}
+  .hero{padding-top:38px}
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .hero h1{font-size:clamp(44px,9vw,66px)}
+  .hero-visual{max-width:720px}
+  .hero-note{left:8px}
+  .layout{display:block;padding-top:10px}
+  .sidebar{display:none}
+  .mobile-toc{display:flex;gap:6px;overflow-x:auto;padding:0 0 14px;margin-bottom:8px;scrollbar-width:none}
+  .mobile-toc::-webkit-scrollbar{display:none}
+  .mobile-toc a{flex:0 0 auto;border:1px solid var(--line);background:rgba(255,250,240,.65);border-radius:99px;padding:6px 10px;font-size:10px;color:var(--ink-3);white-space:nowrap}
+  .chapter{padding-top:48px;margin-top:32px}
+  .chapter-head{grid-template-columns:60px minmax(0,1fr);gap:12px}
+  .chapter-no{font-size:38px}
+  .feature,.feature.reverse{grid-template-columns:1fr;gap:20px}
+  .feature.reverse .feature-copy,.feature.reverse .feature-visual{order:initial}
+  .feature-copy{max-width:none}
+  .grid-3,.grid-4{grid-template-columns:1fr 1fr}
+  .demo-frame iframe{height:700px}
+}
+@media (max-width:680px){
+  body{font-size:14px}
+  .topline{height:3px}
+  .site-head{height:58px}
+  .site-head .wrap{gap:10px}
+  .brand-mark{width:31px;height:31px;border-radius:9px}
+  .brand-mark svg{width:22px;height:22px}
+  .brand-text b{font-size:11px}
+  .brand-text span{display:none}
+  .top-nav{display:none}
+  .top-actions{margin-left:auto;gap:5px}
+  .top-actions .btn-ghost{display:none}
+  .top-actions .btn{padding:9px 11px;font-size:10px}
+  .hero{padding:28px 0 34px}
+  .hero h1{font-size:clamp(38px,11vw,52px);line-height:1.08}
+  .hero-intro{font-size:13px;margin-top:16px}
+  .hero-actions{margin-top:20px}
+  .hero-actions .btn{flex:1;padding:12px 10px;font-size:11px}
+  .hero-stats{gap:18px;margin-top:24px}
+  .hero-stats b{font-size:17px}
+  .hero-frame{padding:6px;border-radius:16px;transform:none}
+  .hero-frame img{border-radius:11px}
+  .hero-tag{right:9px;bottom:-12px;font-size:8px}
+  .hero-note{display:none}
+  .chapter{padding-top:38px;margin-top:24px}
+  .chapter-head{grid-template-columns:44px minmax(0,1fr);gap:9px;margin-bottom:18px}
+  .chapter-no{font-size:29px}
+  .chapter h2{font-size:26px}
+  .lead{font-size:13.5px}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .need{grid-template-columns:38px minmax(0,1fr);gap:10px;padding:20px 0}
+  .need-no{width:30px;height:30px;font-size:12px}
+  .need-body h3{font-size:20px}
+  .need-body > p{font-size:12.5px}
+  .need-body .feature-list{grid-template-columns:1fr}
+  .shot-wall{grid-template-columns:1fr}
+  .figure-pair{grid-template-columns:1fr}
+  .map-row{grid-template-columns:1fr 1fr;gap:6px}
+  .map-step:not(:last-child)::after{display:none}
+  .map-step b{font-size:12px}
+  .mechanism-map{padding:14px}
+  .table-wrap{border-radius:9px}
+  table{min-width:560px;font-size:10.5px}
+  th,td{padding:9px}
+  .demo-band{padding:20px 14px;border-radius:18px;margin-top:38px}
+  .demo-head h2{font-size:26px}
+  .demo-actions{width:100%}
+  .demo-actions .btn{flex:1}
+  .demo-frame iframe{height:620px}
+  .summary{padding:50px 0 56px;margin-top:38px}
+  .summary h2{font-size:32px}
+  .summary p{font-size:12px}
+  .foot-row{flex-direction:column;gap:18px}
+  .foot-meta{text-align:left}
+  .backtop{right:12px;bottom:12px;width:34px;height:34px}
+}
+@media print{
+  .site-head,.backtop,.lightbox,.demo-frame,.hero-actions,.top-actions{display:none!important}
+  body{background:#fff;font-size:10pt}
+  .hero{padding:0}
+  .layout{display:block}
+  .sidebar{display:none}
+  .chapter{break-inside:avoid;page-break-inside:avoid}
+  .figure{box-shadow:none}
+  a{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="CITY BLOOM 四页演示">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 42 42" fill="none">
+          <path d="M8 36V16l13-9 13 9v20" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M21 36V25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M21 29c0-5 3-8 8-8 0 5-3 8-8 8Z" fill="#e98263"/>
+          <path d="M21 32c-5 0-8-3-8-8 5 0 8 3 8 8Z" fill="#f2b544"/>
+          <circle cx="21" cy="21" r="2.4" fill="#f6efdc"/>
+        </svg>
+      </span>
+      <span class="brand-text"><b>CITY BLOOM</b><span>城市共益</span></span>
+    </a>
+    <nav class="top-nav" aria-label="方案目录">
+      <a href="#logic">一页看懂</a>
+      <a href="#needs">核心需求</a>
+      <a href="#mechanism">配套机制</a>
+      <a href="#tencent">腾讯公益</a>
+      <a href="#evaluation">效果验证</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Elugnydw/city-bloom" target="_blank" rel="noopener">源码</a>
+      <a class="btn btn-primary" href="https://elugnydw.github.io/city-bloom/" target="_blank" rel="noopener">
+        打开 Demo
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">产品方案 · 2026 · 深圳</p>
+        <h1>让公益，<br><em>从一件小事开始。</em></h1>
+        <p class="hero-intro">
+          CITY BLOOM 不是“公益版 QQ 农场”，也不是另一个捐款入口。
+          它想做的，是让一个普通人偶尔来一次，也能完成一件<b>真实、被确认、被使用</b>的小事。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://elugnydw.github.io/city-bloom/" target="_blank" rel="noopener">
+            打开在线 Demo
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#needs">
+            阅读产品方案
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div><b>10</b><span>深圳行政区 · 示意地图</span></div>
+          <div><b>11</b><span>公益项目 · 演示数据</span></div>
+          <div><b>3</b><span>贡献类型 · 分开记录</span></div>
+        </div>
+        <div class="hero-side-note"><i></i> 当前为产品概念演示，未接入官方 API、支付与真实小红花。</div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hero-frame">
+          <img src="./preview/00-overview.png" alt="CITY BLOOM 四页总览：城市地图、项目详情、好友小队与我的档案">
+        </div>
+        <span class="hero-note">四页一体 · <b>城市 / 小队 / 家园 / 我的</b></span>
+        <span class="hero-tag">CITY BLOOM · 城市共益</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="mobile-toc" aria-label="移动端目录">
+      <a href="#logic">一页看懂</a><a href="#needs">核心需求</a><a href="#mechanism">配套机制</a><a href="#tencent">腾讯公益</a><a href="#evaluation">效果验证</a><a href="#demo">在线体验</a>
+    </div>
+    <div class="layout">
+      <aside class="sidebar" aria-label="方案目录">
+        <div class="sidebar-inner">
+          <p class="side-label">CONTENTS</p>
+          <nav class="side-nav">
+            <a href="#logic" class="is-active"><span>00</span>一页看懂</a>
+            <a href="#needs"><span>01</span>用户的核心需求</a>
+            <a href="#mechanism"><span>02</span>配套机制</a>
+            <a href="#tencent"><span>03</span>与腾讯公益融合</a>
+            <a href="#evaluation"><span>04</span>如何检验效果</a>
+            <a href="#demo"><span>05</span>在线体验</a>
+            <a href="#summary"><span>06</span>最后</a>
+          </nav>
+          <div class="side-note">
+            <b>阅读提示</b><br>
+            这是一份产品方案，不是功能清单。每一节都对应网站里的实际页面，也标注了当前演示与真实接入的边界。
+          </div>
+        </div>
+      </aside>
+
+      <div class="content">
+        <section class="chapter reveal" id="logic">
+          <div class="chapter-head">
+            <div class="chapter-no">00</div>
+            <div>
+              <p class="chapter-kicker">THE THESIS</p>
+              <h2>不是公益游戏，<br><em>也不是捐款入口。</em></h2>
+            </div>
+          </div>
+          <p class="lead">
+            CITY BLOOM 最有价值的定位，是<strong>“城市公益行动的可验证入口”</strong>：帮用户低成本找到一个真实需求，完成一件自己能做的事，并清楚看到这件事如何被采用、服务了谁。
+          </p>
+          <div class="grid-3" style="margin-top:22px">
+            <div class="card sage">
+              <span class="card-tag">01 · 真实</span>
+              <h3>需求不是内容</h3>
+              <p>地图上的每个点，都要有机构、负责人、服务对象、任务和审核人。没有供给链，地图只是插画。</p>
+            </div>
+            <div class="card sun">
+              <span class="card-tag">02 · 可信</span>
+              <h3>贡献不是按钮</h3>
+              <p>提交只是开始。被机构采用、进入项目成果、被真实施用，才是完整的贡献状态。</p>
+            </div>
+            <div class="card clay">
+              <span class="card-tag">03 · 低频</span>
+              <h3>一次也算数</h3>
+              <p>大多数人不会长期坚持。产品不能靠签到留人，要让离开没有负担，回来还能接上。</p>
+            </div>
+          </div>
+
+          <div class="mechanism-map">
+            <div class="map-row">
+              <div class="map-step"><span>01 · SUPPLY</span><b>真实需求</b><em>机构、项目、任务与负责人</em></div>
+              <div class="map-step"><span>02 · ACTION</span><b>一次行动</b><em>线上微任务 / 线下活动</em></div>
+              <div class="map-step"><span>03 · VERIFY</span><b>机构确认</b><em>采用 / 签到 / 官方记录</em></div>
+              <div class="map-step"><span>04 · FEEDBACK</span><b>结果被看见</b><em>项目阶段、成果去向、受益反馈</em></div>
+              <div class="map-step"><span>05 · RETURN</span><b>愿意再回来</b><em>小队、家园与低频回访</em></div>
+            </div>
+            <div class="map-support">
+              <span>腾讯公益 · 官方项目 / 资金 / 票据 / 小红花</span>
+              <span>合作机构 · 执行 / 审核 / 线下核验</span>
+              <span>CITY BLOOM · 发现 / 行动 / 证据 / 关系</span>
+            </div>
+          </div>
+
+          <div class="callout forest" style="margin-top:14px">
+            <p class="callout-k">一句话</p>
+            <p><strong>地图负责发现，任务负责行动，核验负责可信，反馈负责相信，小队和家园负责回来。</strong> 游戏化只控制“愿不愿意回来”，不参与公益价值计量。</p>
+          </div>
+        </section>
+
+        <section class="chapter reveal" id="needs">
+          <div class="chapter-head">
+            <div class="chapter-no">01</div>
+            <div>
+              <p class="chapter-kicker">USER NEEDS</p>
+              <h2>用户要的不是“参与公益”，<br><em>是确认自己真的帮到了人。</em></h2>
+            </div>
+          </div>
+          <p class="lead">
+            用户口头说的是“我想做公益”，但行为上真正需要的是五件事。它们分别对应 CITY BLOOM 里的五个页面，也对应五种不同的信任。
+          </p>
+
+          <div class="need">
+            <div class="need-no">01</div>
+            <div class="need-body">
+              <h3>需求可发现：附近有真实的人需要我</h3>
+              <p>不是“公益很重要”，而是“今天下班后，能具体帮到谁”。用户不想先读一篇长文、再判断机构是否可信、最后自己找参与方式。</p>
+              <ul class="feature-list">
+                <li>深圳十区示意地图</li>
+                <li>区域与类别筛选</li>
+                <li>“只看可线上参与”</li>
+                <li>今日推荐任务</li>
+                <li>从地图标记直接进入项目</li>
+                <li>区域面板展示需求、受益群体与推荐项目</li>
+              </ul>
+            </div>
+          </div>
+          <div class="feature" style="margin-top:2px">
+            <div class="feature-copy">
+              <span class="tiny-caps">CITY · 城市页</span>
+              <h3>一张地图，<br>先把“附近”说清楚。</h3>
+              <p>点开南山区，右侧会出现这个区的需求、受益群体和推荐项目。地图标记不是装饰，它指向一个有人负责、能说清楚的需求。</p>
+              <p class="small muted">在线 Demo 里，十区与十一个项目为演示数据；正式接入后，地图才会对应可核验的真实项目。</p>
+            </div>
+            <div class="feature-visual">
+              <figure class="figure" data-lightbox="./preview/01-city-map.png">
+                <img src="./preview/01-city-map.png" alt="CITY BLOOM 深圳十区公益地图">
+                <figcaption>城市页 · 十区地图 / 区域面板 / 今日推荐</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="need">
+            <div class="need-no">02</div>
+            <div class="need-body">
+              <h3>行动可完成：给我一件现在就能做的小事</h3>
+              <p>用户往往不是不愿意帮，而是不知道能做什么、担心自己不够专业、不想被长期绑定、不愿意先捐款。</p>
+              <p>所以线上任务应该是 <strong>3–10 分钟、明确交付、明确审核标准</strong> 的微行动；线下行动应该是 <strong>有时间、有地点、有带队方、有名额</strong> 的具体活动。</p>
+              <ul class="feature-list">
+                <li>选 3 本绘本 / 校对 3 条通知 / 整理 3 步手机指引</li>
+                <li>项目详情写清“交什么、怎么审、用在哪”</li>
+                <li>线下活动展示日期、地点、机构与名额</li>
+              </ul>
+            </div>
+          </div>
+          <div class="feature reverse" style="margin-top:2px">
+            <div class="feature-copy">
+              <span class="tiny-caps">TASK · 任务详情</span>
+              <h3>把“做公益”拆成<br>一件能结束的事。</h3>
+              <p>任务不是一段内容，而是一份有交付物、有验收标准的工作。用户今天没空，下周还能做；中途离开，也不欠谁。</p>
+              <p class="small muted">当前页面里的任务时长、审核方式与成果用途，是微行动设计的关键。</p>
+            </div>
+            <div class="feature-visual">
+              <figure class="figure" data-lightbox="./preview/11-task.png">
+                <img src="./preview/11-task.png" alt="CITY BLOOM 线上任务详情">
+                <figcaption>线上任务 · 交付 / 审核 / 成果去向</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="need">
+            <div class="need-no">03</div>
+            <div class="need-body">
+              <h3>贡献可确认：我的行动真的被使用了吗？</h3>
+              <p>这是公益产品最重要的信任需求，也是最容易被忽略的需求。用户要的不是“提交成功”，而是“我写的东西被印进指南了吗”“我陪长者练习的两小时，项目承认了吗”“我支持的钱，最终去了哪里”。</p>
+              <div class="status-chain" aria-label="贡献状态链">
+                <span class="status-chip done">已提交</span><span class="chain-arrow">→</span>
+                <span class="status-chip now">审核中</span><span class="chain-arrow">→</span>
+                <span class="status-chip done">已采用 / 已签到</span><span class="chain-arrow">→</span>
+                <span class="status-chip now">已进入项目成果</span><span class="chain-arrow">→</span>
+                <span class="status-chip final">已产生实际使用</span>
+              </div>
+              <p class="small muted" style="margin-top:8px">没有后两步，产品就只是“公益内容投稿箱”。</p>
+            </div>
+          </div>
+          <div class="feature" style="margin-top:10px">
+            <div class="feature-copy">
+              <span class="tiny-caps">REVIEW · 审核状态</span>
+              <h3>“已提交”不是结果，<br>“已采用”才是开始。</h3>
+              <p>CITY BLOOM 的任务先停在“审核中”，机构确认后才变成“已被机构采纳”。奖励也在采纳之后发放，而不是提交之后。</p>
+              <p class="small muted">“已采纳”与“已使用”仍是两层事实，后者需要机构确认成果真的进入项目。</p>
+            </div>
+            <div class="feature-visual">
+              <figure class="figure" data-lightbox="./preview/12-review.png">
+                <img src="./preview/12-review.png" alt="CITY BLOOM 任务审核中状态">
+                <figcaption>任务审核 · 已提交 / 机构核对 / 采纳记录</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="need">
+            <div class="need-no">04</div>
+            <div class="need-body">
+              <h3>参与有连接：我不是一个人在做</h3>
+              <p>好友小队的作用不是社交聊天，而是提高行动的持续性：朋友一起完成一个具体项目，看见彼此真实的行动，有一个共同目标，获得低压力、不丢脸的陪伴感。</p>
+              <ul class="feature-list">
+                <li>一平方米阅读小队：5–20 人</li>
+                <li>绑定社区儿童阅读角</li>
+                <li>七天挑战与小队树屋</li>
+                <li>成员参与记录</li>
+                <li>排行榜只按已确认行动，不按捐款和金币</li>
+              </ul>
+            </div>
+          </div>
+          <div class="feature reverse" style="margin-top:2px">
+            <div class="feature-copy">
+              <span class="tiny-caps">TEAM · 好友小队</span>
+              <h3>小队是一张小桌，<br>不是一间聊天室。</h3>
+              <p>小队把个人行动连接到一个具体项目。成员可以一起完成七天挑战，也可以只来一次。活动结束后，小队可以安静下来。</p>
+              <p class="small muted">当前页面有 6 位成员、3/5 挑战、线上 38 / 线下 12 / 捐赠 ¥2,400 三条分开的贡献记录。</p>
+            </div>
+            <div class="feature-visual">
+              <figure class="figure" data-lightbox="./preview/05-team.png">
+                <img src="./preview/05-team.png" alt="CITY BLOOM 好友小队页面">
+                <figcaption>小队页 · 三类贡献 / 七日挑战 / 小队树屋</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="need">
+            <div class="need-no">05</div>
+            <div class="need-body">
+              <h3>成长有反馈：让善意留下一个温和的痕迹</h3>
+              <p>游戏化是“情感反馈层”，不是核心价值。种下一颗种子、浇三次水、开一朵花，是对“我做了一件小事”的纪念，不是公益成果本身。</p>
+              <ul class="feature-list">
+                <li>梧桐里 2.5D 家园</li>
+                <li>六块菜地、种子背包</li>
+                <li>树屋与河畔剧场</li>
+                <li>种子 / 金币只来自被确认的行动</li>
+                <li>小红花明确标注“待正式接入”</li>
+              </ul>
+            </div>
+          </div>
+          <div class="feature" style="margin-top:2px">
+            <div class="feature-copy">
+              <span class="tiny-caps">HOME · 家园</span>
+              <h3>善意不必壮阔，<br>也可以是一颗种子。</h3>
+              <p>被机构采纳后，家园里会多一颗种子、一点金币、一小块可以种花的地。用户可以几天不来，植物不会枯死；回来时，它还在慢慢长。</p>
+              <p class="small muted">金币不可提现、不可购买、不可兑换公益捐赠；虚拟花园不代表现实种树。</p>
+            </div>
+            <div class="feature-visual">
+              <figure class="figure" data-lightbox="./preview/08-garden.png">
+                <img src="./preview/08-garden.png" alt="CITY BLOOM 梧桐里菜地页面">
+                <figcaption>家园 · 六块菜地 / 种子背包 / 花园等级</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="callout sage" style="margin-top:26px">
+            <p class="callout-k">设计备注 · 低频参与</p>
+            <p>当前 Demo 头部有“连续参与 6 天”，首页有“今日 0/3”。这两个设计更像游戏的留存语言，和“公益是低频行为”存在张力。更合适的方向，是把它们降级为个人可见的温和记录，不绑定奖励、排名和任务资格；否则产品会从“低频公益入口”滑向“每天打卡的公益游戏”。</p>
+          </div>
+
+          <div class="grid-2" style="margin-top:18px">
+            <div class="card forest">
+              <span class="card-tag">WHO IT IS FOR</span>
+              <h3>主要用户</h3>
+              <p>想帮一点忙，但时间少、信息少、信任门槛高的城市青年。可能一个月只来一次，也可能一年只来几次。</p>
+            </div>
+            <div class="card">
+              <span class="card-tag">WHO IT IS NOT FOR</span>
+              <h3>不是为谁做的</h3>
+              <p>不是重度捐赠者，不是专业长期志愿者，不是需要复杂团队管理工具的机构，也不是来玩经营游戏的用户。</p>
+            </div>
+          </div>
+          <div class="callout sun" style="margin-top:12px">
+            <p class="callout-k">一句话概括</p>
+            <p><strong>用户的核心需求不是“参与公益”，而是用很小的成本，确认自己真正帮到了某个人。</strong> 所以，一次也算数；离开没有负担；回来还能接上。</p>
+          </div>
+        </section>
+        <section class="chapter reveal" id="mechanism">
+          <div class="chapter-head">
+            <div class="chapter-no">02</div>
+            <div>
+              <p class="chapter-kicker">HOW IT WORKS</p>
+              <h2>界面背后的<br><em>五个支撑系统。</em></h2>
+            </div>
+          </div>
+          <p class="lead">
+            CITY BLOOM 目前通过城市地图、公益任务、好友小队和虚拟家园，展示了从发现需求到参与公益的基本体验。但要让这套体验真正运行起来，还需要建立相应的运营与管理机制。
+          </p>
+          <p class="prose">核心不是增加更多功能，而是确保平台上的公益需求有真实来源、用户的行动能够被确认，并且项目进展能够得到持续反馈。</p>
+
+          <div class="section-sub">1. 需求管理机制：确保公益项目真实、持续且可参与</div>
+          <p class="prose">CITY BLOOM 以城市地图作为公益需求的展示入口，但地图上的项目不能仅作为静态信息存在。后续需要与合作公益机构建立项目管理机制，确保每个项目都有明确的需求来源和负责方。</p>
+          <div class="grid-2" style="margin-top:14px">
+            <div class="card">
+              <span class="card-tag">每个项目应包含</span>
+              <ul class="feature-list" style="margin-top:10px">
+                <li><b>项目来源：</b>合作机构及项目负责人</li>
+                <li><b>服务对象：</b>项目实际帮助的人群或社区</li>
+                <li><b>具体需求：</b>当前需要解决的问题，以及希望公众提供的帮助</li>
+                <li><b>参与方式：</b>线上任务、线下服务或资金支持</li>
+                <li><b>参与条件：</b>所需时间、地点、名额及技能要求</li>
+                <li><b>成果说明：</b>用户完成行动后，成果将如何被使用</li>
+                <li><b>更新记录：</b>项目最近更新时间及当前进展</li>
+              </ul>
+            </div>
+            <div class="card sage">
+              <span class="card-tag">项目保鲜机制</span>
+              <ul class="feature-list" style="margin-top:10px">
+                <li>长时间没有更新的项目，标记为「待确认」</li>
+                <li>已过活动日期的线下任务，停止展示或重新开放</li>
+                <li>达到招募名额的任务，及时关闭报名</li>
+                <li>项目详情显示最近更新时间，方便判断信息是否有效</li>
+                <li>没有机构确认的项目，不进入推荐位</li>
+              </ul>
+              <p class="small" style="margin-top:12px">设计重点：地图负责让需求被发现，机构负责确保需求真实且能够被承接。</p>
+            </div>
+          </div>
+
+          <div class="section-sub">2. 行动核验机制：让每一份贡献都有明确的确认方式</div>
+          <p class="prose">用户完成任务，并不代表成果已经被项目采用。因此，CITY BLOOM 需要根据不同参与方式建立独立的核验流程，而不是用统一的「完成」按钮记录所有公益贡献。</p>
+          <div class="grid-3" style="margin-top:14px">
+            <div class="card">
+              <span class="card-tag">线上任务</span>
+              <h3>机构审核，<br>不是自动通过。</h3>
+              <ul class="feature-list">
+                <li>机构提出具体需求，并说明成果要求</li>
+                <li>用户提交文字、图片或文件</li>
+                <li>平台检查格式、重复内容与隐私</li>
+                <li>合作机构审核并确认是否采用</li>
+                <li>记录成果最终用于哪个项目</li>
+              </ul>
+              <p class="small muted">AI 可以辅助查错别字、格式和重复内容，但能否采用仍由机构判断。</p>
+            </div>
+            <div class="card sun">
+              <span class="card-tag">线下行动</span>
+              <h3>报名只是意向，<br>到场才算服务。</h3>
+              <ul class="feature-list">
+                <li>查看时间、地点、条件与注意事项</li>
+                <li>完成报名</li>
+                <li>活动二维码或工作人员确认签到</li>
+                <li>带队人确认实际参与与服务时长</li>
+                <li>机构记录结果并更新项目进展</li>
+              </ul>
+              <p class="small muted">不建议持续定位追踪。现场签到与机构确认已能满足基本核验，也减少隐私收集。</p>
+            </div>
+            <div class="card clay">
+              <span class="card-tag">公益资金</span>
+              <h3>捐赠留在<br>腾讯公益官方。</h3>
+              <ul class="feature-list">
+                <li>查看项目详情</li>
+                <li>通过官方项目入口跳转腾讯公益</li>
+                <li>在官方完成捐赠</li>
+                <li>捐赠记录、资金与披露以官方为准</li>
+                <li>正式授权后才同步官方状态</li>
+              </ul>
+              <p class="small muted">当前 Demo 尚未接入官方 API，所以没有官方捐赠记录或小红花数量。</p>
+            </div>
+          </div>
+
+          <div class="status-chain" style="margin-top:17px" aria-label="贡献状态">
+            <span class="status-chip">已提交</span><span class="chain-arrow">→</span>
+            <span class="status-chip now">审核中</span><span class="chain-arrow">→</span>
+            <span class="status-chip done">已采用 / 已签到</span><span class="chain-arrow">→</span>
+            <span class="status-chip now">已进入项目成果</span><span class="chain-arrow">→</span>
+            <span class="status-chip final">已产生实际使用</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>贡献类型</th><th>统计单位</th><th>确认方式</th><th>不能做什么</th></tr></thead>
+              <tbody>
+                <tr><td><b>线上成果</b></td><td>份</td><td>合作机构审核采用</td><td>不能把提交自动算作贡献</td></tr>
+                <tr><td><b>线下服务</b></td><td>人次 / 小时</td><td>现场签到 + 带队人确认</td><td>不能用报名替代到场</td></tr>
+                <tr><td><b>公益捐赠</b></td><td>金额</td><td>腾讯公益官方记录</td><td>不能由 CITY BLOOM 自建资金闭环</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="prose" style="margin-top:10px">不同贡献应分别记录，不进行简单换算：线上成果按实际提交及采用情况记录，线下服务按经确认的服务人次或时长记录，资金支持以官方捐赠记录为准。三者不能统一折算成一个金额或积分，以免模糊不同公益行动的实际价值。</p>
+
+          <div class="section-sub">3. 成果反馈机制：让用户知道行动最终去了哪里</div>
+          <p class="prose">用户参与公益后，最需要的不是一个不断增长的任务数字，而是知道自己的行动是否真正进入了项目。因此，项目详情页后续可以加入项目阶段记录，让用户了解公益需求从提出到落实的过程。</p>
+          <div class="feature" style="margin-top:14px">
+            <div class="feature-copy">
+              <span class="tiny-caps">PROJECT · 四阶段</span>
+              <h3>需求确认 → 资源筹备<br>→ 现场建设 → 验收开放</h3>
+              <p>每个阶段应由合作机构提供相应的进展说明：当前完成了什么、由哪个机构或负责人确认、最近一次更新时间、相关现场照片或成果记录、下一阶段还需要哪些支持。</p>
+              <p class="small muted">不同类型的项目不一定适用相同阶段。长者陪伴项目更适合展示活动开展情况和服务记录，而不是套用“建设—验收”流程。</p>
+            </div>
+            <div class="feature-visual">
+              <figure class="figure" data-lightbox="./preview/04-project-timeline.png">
+                <img src="./preview/04-project-timeline.png" alt="CITY BLOOM 项目落地时间线与最近进展">
+                <figcaption>项目详情 · 四阶段 / 最近进展 / 支持小队</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="callout sage">
+            <p class="callout-k">平台不能自动推断现实成果</p>
+            <p>平台不能仅凭用户完成任务的数量，自动推断现实项目已经取得了相应成果。项目进度必须由合作机构更新和确认；用户看到的不只是自己完成了什么，也包括这份行动在整个项目中发挥了什么作用。</p>
+          </div>
+
+          <div class="section-sub">4. 好友小队机制：围绕真实项目建立共同参与</div>
+          <p class="prose">CITY BLOOM 的好友小队应围绕具体公益项目组织，而不是发展成一个以聊天和社交互动为主的社区。以现有的「一平方米阅读小队」为例，用户可以组成 5–20 人的小队，围绕社区儿童阅读角开展七天挑战。成员根据自己的时间和能力完成相应任务，并在小队页面查看共同目标与成员的参与记录。</p>
+          <div class="grid-3" style="margin-top:14px">
+            <div class="card"><span class="card-tag">共同目标</span><h3>把个人行动<br>连接到一个项目</h3><p>小队有明确的共同项目和阶段性目标，而不是泛泛的“一起做公益”。</p></div>
+            <div class="card"><span class="card-tag">行动记录</span><h3>看见彼此<br>真实完成的行动</h3><p>只有被确认的行动进入记录，不用虚拟金币和邀请人数制造热闹。</p></div>
+            <div class="card"><span class="card-tag">持续参与</span><h3>用阶段性挑战<br>鼓励下一次</h3><p>七天挑战保留，但不要求每天签到；七天内完成一次有效行动也算参与。</p></div>
+          </div>
+          <div class="feature reverse" style="margin-top:18px">
+            <div class="feature-copy">
+              <span class="tiny-caps">TEAM · 邀请与共同行动</span>
+              <h3>低压力，<br>不丢脸的陪伴。</h3>
+              <p>排行榜可以辅助展示，但不应按照捐款金额或单纯任务次数竞争。更重要的是展示团队的实际参与情况，以及项目取得的阶段性进展。用户仍然可以独立完成任务，不强制加入小队。</p>
+            </div>
+            <div class="feature-visual">
+              <figure class="figure" data-lightbox="./preview/06-team-invite.png">
+                <img src="./preview/06-team-invite.png" alt="CITY BLOOM 小队邀请弹窗">
+                <figcaption>小队邀请 · 邀请码 / 好友邀请 / 公开小队</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="section-sub">5. 游戏化激励机制：让参与留下记录，而不是替代公益价值</div>
+          <p class="prose">CITY BLOOM 的虚拟家园是用户参与公益后的情感反馈层。用户完成并经过确认的公益行动后，可以获得相应的种子、金币或家园成长反馈，并在梧桐里的虚拟社区中看到自己的家园逐渐变化。</p>
+          <div class="feature" style="margin-top:14px">
+            <div class="feature-copy">
+              <span class="tiny-caps">GAME · 边界</span>
+              <h3>奖励是回声，<br>不是成果。</h3>
+              <ul class="feature-list">
+                <li>种子、金币等奖励以经过确认的公益行动为基础</li>
+                <li>金币不可提现、不可购买，不可兑换公益捐赠</li>
+                <li>虚拟植物生长不代表现实中植树或项目建设</li>
+                <li>虚拟家园等级不代表用户的公益贡献价值</li>
+                <li>CITY BLOOM 虚拟花朵不等同于腾讯公益小红花</li>
+                <li>植物不浇水不会死，不设断签惩罚</li>
+              </ul>
+            </div>
+            <div class="feature-visual">
+              <figure class="figure" data-lightbox="./preview/07-home.png">
+                <img src="./preview/07-home.png" alt="CITY BLOOM 梧桐里 2.5D 家园">
+                <figcaption>家园 · 梧桐里 / 菜地入口 / 小队挑战</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="callout sun">
+            <p class="callout-k">游戏化的职责</p>
+            <p>游戏化机制的作用是记录参与过程、提供情感反馈，并帮助用户形成持续参与的习惯，而不是用虚拟奖励证明公益行动已经产生社会影响。</p>
+          </div>
+
+          <div class="callout" style="margin-top:16px">
+            <p class="callout-k">机制成立的前提</p>
+            <p>这套机制要成立，至少需要：真实任务、明确负责人、可执行的审核标准、可承受的审核成本，以及一个愿意继续更新项目进展的合作机构。审核不是免费的；如果没有机构能承接审核，任务越多，信任反而越少。</p>
+          </div>
+        </section>
+
+        <section class="chapter reveal" id="tencent">
+          <div class="chapter-head">
+            <div class="chapter-no">03</div>
+            <div>
+              <p class="chapter-kicker">ECOSYSTEM</p>
+              <h2>不是重建平台，<br><em>是接上官方体系。</em></h2>
+            </div>
+          </div>
+          <p class="lead">
+            CITY BLOOM 并不是要重新建立一个独立的公益平台，而是希望在腾讯公益现有体系的基础上，补充一个更容易发现需求、参与行动的城市公益入口。
+          </p>
+
+          <div class="grid-3" style="margin-top:20px">
+            <div class="card forest">
+              <span class="card-tag">TENCENT CHARITY</span>
+              <h3>腾讯公益</h3>
+              <p>提供现有公益项目、官方捐赠入口、资金管理及官方公益记录。官方项目、捐赠、票据与小红花，以腾讯公益为准。</p>
+            </div>
+            <div class="card">
+              <span class="card-tag">CITY BLOOM</span>
+              <h3>CITY BLOOM</h3>
+              <p>展示城市公益需求、组织多元参与、记录行动进度及提供参与反馈。不收款、不发放官方小红花。</p>
+            </div>
+            <div class="card sage">
+              <span class="card-tag">PARTNER ORGANIZATIONS</span>
+              <h3>合作公益机构</h3>
+              <p>提出真实需求、承接用户行动、审核成果并更新项目进展。机构是“真实发生”的确认方。</p>
+            </div>
+          </div>
+
+          <p class="prose" style="margin-top:20px">腾讯公益已有行为公益、小红花等相关产品与机制。CITY BLOOM 应在现有体系上拓展参与方式，而不是重复建设已有功能。</p>
+
+          <div class="section-sub">1. 资金与官方公益记录：继续使用腾讯公益现有体系</div>
+          <p class="prose">CITY BLOOM 不自行建立资金托管和捐赠支付系统。当用户希望通过资金支持项目时，可以从项目详情进入腾讯公益官方页面完成捐赠。捐赠记录、资金流向及相关信息披露均以官方平台为准。</p>
+          <p class="prose">这样既保留了资金支持这一重要公益方式，也让暂时没有捐款能力的用户能够通过线上任务、线下服务等方式参与。</p>
+
+          <div class="section-sub">2. 项目与用户信息：在授权基础上实现数据连接</div>
+          <p class="prose">在未来获得腾讯公益开放平台及相关合作机构的授权后，可以进一步探索项目数据与用户身份的连接：</p>
+          <ul class="feature-list" style="max-width:760px">
+            <li>同步官方项目的名称、机构、项目状态及官方页面</li>
+            <li>通过官方授权方式识别用户身份</li>
+            <li>将用户引导至官方项目页面完成捐赠</li>
+            <li>在获得相应权限后，同步经过授权的项目或用户参与记录</li>
+          </ul>
+          <p class="prose">腾讯公益开放平台的相关接口可以作为后续技术对接的参考，但具体能否调用、可获取哪些数据，以及是否允许回传用户记录，都需要以官方开放权限和双方合作协议为准。</p>
+
+          <div class="section-sub">3. 小红花联动：以官方核验规则为前提</div>
+          <p class="prose">目前 CITY BLOOM Demo 中的小红花入口明确标注为「待正式接入」，并不代表已经具备官方小红花发放能力。</p>
+          <p class="prose">未来如果获得腾讯公益授权，可以进一步探索将经过机构核验的公益行动与官方小红花机制连接。具体发放条件、兑换规则及记录方式，应由腾讯公益官方机制决定。CITY BLOOM 自身的种子、金币和虚拟花朵仍然作为独立的产品激励，不与官方小红花混用。</p>
+
+          <div class="section-sub">4. 分阶段推进接入</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>阶段</th><th>主要工作</th><th>功能边界</th></tr></thead>
+              <tbody>
+                <tr><td><b>当前 Demo</b></td><td>展示城市公益地图、需求分类、线上参与入口、好友小队及虚拟家园</td><td>演示产品体验，不代表已经接入真实机构审核、支付或官方数据接口</td></tr>
+                <tr><td><b>第一阶段</b></td><td>与合作机构建立项目合作，逐步接入真实需求、任务审核及项目进度更新</td><td>重点验证公益任务能否被真实承接和核验</td></tr>
+                <tr><td><b>第二阶段</b></td><td>在取得授权后，对接腾讯公益项目及用户相关数据</td><td>官方项目、捐赠记录等信息以腾讯公益为准</td></tr>
+                <tr><td><b>第三阶段</b></td><td>探索经过核验的公益行动与小红花等官方机制联动</td><td>具体规则及发放权限由腾讯公益决定</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2" style="margin-top:18px">
+            <div class="card forest">
+              <span class="card-tag">核心原则</span>
+              <h3>CITY BLOOM 负责拓展参与入口，<br>合作机构负责真实履约，<br>腾讯公益负责官方公益体系与资金机制。</h3>
+            </div>
+            <div class="card">
+              <span class="card-tag">边界</span>
+              <ul class="feature-list" style="margin-top:8px">
+                <li>资金不经过 CITY BLOOM</li>
+                <li>官方记录与本地行动记录分账</li>
+                <li>小红花只能由官方机制产生</li>
+                <li>游戏奖励与公益贡献明确分离</li>
+                <li>没有授权，不展示官方标识、金额或小红花数量</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section class="chapter reveal" id="evaluation">
+          <div class="chapter-head">
+            <div class="chapter-no">04</div>
+            <div>
+              <p class="chapter-kicker">MEASUREMENT</p>
+              <h2>不只看热闹，<br><em>要看行动是否落地。</em></h2>
+            </div>
+          </div>
+          <p class="lead">
+            CITY BLOOM 的效果不能只通过用户访问量、页面停留时间或虚拟家园等级判断。真正需要验证的是：产品是否降低了用户参与公益的门槛，以及用户完成的行动是否真正回应了现实需求。
+          </p>
+          <p class="prose">因此，评估应从用户参与、行动质量和项目成果三个层面展开。</p>
+
+          <div class="grid-3" style="margin-top:18px">
+            <div class="card">
+              <span class="card-tag">第一层</span>
+              <h3>用户参与</h3>
+              <p>是否让公益行动更容易发生？看地图到项目、项目到行动、行动到提交的转化，以及首次有效行动完成率。</p>
+            </div>
+            <div class="card sun">
+              <span class="card-tag">第二层</span>
+              <h3>行动质量</h3>
+              <p>用户的贡献是否真正被项目采用？看审核通过率、成果采用率、线下到场率与机构审核效率。</p>
+            </div>
+            <div class="card sage">
+              <span class="card-tag">第三层</span>
+              <h3>项目成果</h3>
+              <p>公益需求是否取得实际进展？以合作机构确认的信息为依据，不把任务数量直接当成社会影响。</p>
+            </div>
+          </div>
+
+          <div class="section-sub">1. 用户参与：是否让公益行动更容易发生？</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>评估方向</th><th>关键指标</th><th>需要回答的问题</th></tr></thead>
+              <tbody>
+                <tr><td><b>需求发现</b></td><td>地图访问量、项目详情打开率</td><td>用户是否能够找到感兴趣的公益需求？</td></tr>
+                <tr><td><b>行动转化</b></td><td>项目详情至任务开始率、任务提交率</td><td>用户是否愿意从了解项目转向实际参与？</td></tr>
+                <tr><td><b>首次参与</b></td><td>首次有效行动完成率</td><td>产品是否帮助没有公益经验的用户完成第一次行动？</td></tr>
+                <tr><td><b>持续参与</b></td><td>7 日及 30 日复参与率；90 天回访率</td><td>用户是否愿意再次参与其他公益行动？</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="prose">其中，首次有效行动应以实际完成并达到相应核验要求为准，而不是仅仅点击任务或进入项目详情。对低频公益来说，90 天回访率比单日活跃更有意义。</p>
+
+          <div class="section-sub">2. 行动质量：用户的贡献是否真正被项目采用？</div>
+          <p class="prose">这是 CITY BLOOM 最重要的评估部分。</p>
+          <div class="grid-2" style="margin-top:14px">
+            <div class="card">
+              <span class="card-tag">质量指标</span>
+              <ul class="feature-list" style="margin-top:8px">
+                <li><b>线上任务审核通过率：</b>用户提交的成果中，有多少符合机构要求</li>
+                <li><b>成果采用率：</b>通过审核的成果中，有多少实际被项目使用</li>
+                <li><b>线下活动到场率：</b>报名用户中，有多少实际完成签到及服务</li>
+                <li><b>机构审核效率：</b>机构处理一份有效成果所需的时间</li>
+                <li><b>任务有效性：</b>任务是否真正回应项目需求，而不是为了增加活动数量而设计</li>
+              </ul>
+            </div>
+            <div class="card sun">
+              <span class="card-tag">机构的承接能力</span>
+              <p>也需要观察机构的实际承接能力。如果用户参与数量不断增加，但机构无法及时审核和使用成果，反而会增加合作机构的工作负担。</p>
+              <p style="margin-top:10px">机构审核成本，是这套模式能否持续的关键变量。没有机构能承接审核，任务越多，信任反而越少。</p>
+            </div>
+          </div>
+
+          <div class="section-sub">3. 项目成果：公益需求是否取得实际进展？</div>
+          <p class="prose">项目成果应以合作机构提供并确认的信息为依据，而不是直接将平台任务数量当成社会影响。例如：</p>
+          <div class="grid-3" style="margin-top:12px">
+            <div class="card sage"><span class="card-tag">儿童阅读</span><h3>阅读项目</h3><p>实际接收的书籍数量、阅读活动开展情况、阅读空间建设进度。</p></div>
+            <div class="card"><span class="card-tag">长者关怀</span><h3>陪伴项目</h3><p>经确认的服务时长、活动开展情况及机构反馈。</p></div>
+            <div class="card sun"><span class="card-tag">环境保护</span><h3>环境项目</h3><p>实际完成的清洁活动、经核实的回收物资数量等。</p></div>
+          </div>
+          <p class="prose">这些数据能够反映项目的阶段性产出，但不能在缺乏进一步证据的情况下，直接推断长期社会影响。</p>
+
+          <div class="section-sub">4. 试点验证：先验证机制，再扩大规模</div>
+          <p class="prose">建议先选择深圳作为试点城市，结合 CITY BLOOM 现有的城市地图结构，寻找少量具备真实需求和承接能力的合作机构。初期可以优先选择教育儿童、长者关怀和环境保护等不同类型的公益项目，分别验证线上任务、线下活动及项目进度反馈机制。</p>
+          <div class="grid-2" style="margin-top:14px">
+            <div class="card">
+              <span class="card-tag">试点期间重点观察</span>
+              <ul class="feature-list" style="margin-top:8px">
+                <li>用户能否通过地图和筛选快速找到适合自己的公益项目</li>
+                <li>用户是否能够理解任务要求，并独立完成一次有效行动</li>
+                <li>合作机构能否在合理时间内审核和确认成果</li>
+                <li>用户是否愿意在看到实际反馈后再次参与</li>
+                <li>虚拟家园是否增强参与意愿，而不会让用户误以为虚拟成长等同于现实公益成果</li>
+              </ul>
+            </div>
+            <div class="card forest">
+              <span class="card-tag">试点规模</span>
+              <h3>2–3 家机构<br>4–6 周<br>100–300 份任务</h3>
+              <p>不追求规模，先验证审核与反馈链。之后再通过用户访谈、机构反馈和产品数据，逐步优化任务时长、项目推荐方式及小队机制。</p>
+            </div>
+          </div>
+
+          <div class="section-sub">5. 试运行目标：先定“继续 / 停止”的门槛</div>
+          <p class="prose">这些数字是试运行阶段的假设，不是对外承诺。它们的作用不是做一张好看的 KPI 表，而是帮助团队判断：这套机制值得继续，还是应该缩任务、换机构，或者停下来。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>指标</th><th>试点目标</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td><b>首次有效行动完成率</b></td><td>≥ 30%</td><td>从开始任务到完成并达到核验要求，不是点击或提交</td></tr>
+                <tr><td><b>提交 → 机构采纳率</b></td><td>≥ 60%</td><td>包含返修后采纳；低说明任务说明或机构匹配有问题</td></tr>
+                <tr><td><b>采纳 → 实际使用率</b></td><td>≥ 70%</td><td>成果真的进入项目交付物，而不是停在“已采纳”</td></tr>
+                <tr><td><b>机构中位审核时间</b></td><td>≤ 48 小时</td><td>用户不需要长时间等待，机构也不会被瞬时压垮</td></tr>
+                <tr><td><b>每份被采纳成果审核成本</b></td><td>≤ 10–15 分钟</td><td>超过这个数，机构需要专人；没有预算就不可持续</td></tr>
+                <tr><td><b>90 天回访率</b></td><td>≥ 20%</td><td>低频公益不看日活，看用户下次有需要时是否回来</td></tr>
+                <tr><td><b>小队活动完成率</b></td><td>≥ 50%</td><td>限时小队活动完成目标的比例，不是邀请人数</td></tr>
+                <tr><td><b>官方 / 演示混淆率</b></td><td>≤ 5%</td><td>用户能否分清腾讯官方记录与本地演示</td></tr>
+                <tr><td><b>隐私与安全事件</b></td><td>0</td><td>涉及未成年人、长者和个人信息的任务优先保障</td></tr>
+                <tr><td><b>官方捐赠挤出</b></td><td>无显著下降</td><td>参与微任务不应让原本的官方捐赠行为明显减少</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted" style="margin-top:8px">目标值需要根据试点基线校准。如果机构审核成本与目标冲突，优先改任务设计，不要先改标准。</p>
+
+          <div class="section-sub">6. 评估顺序：先供给，后用户，再影响</div>
+          <p class="prose">评估最容易犯的错误，是一上来就看用户增长。对 CITY BLOOM 来说，第一道生死关不在用户，而在供给和审核。顺序反了，数据会很好看，但机制是空的。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>顺序</th><th>先验证什么</th><th>不通过意味着什么</th></tr></thead>
+              <tbody>
+                <tr><td><b>① 供给</b></td><td>2–3 家机构、真实任务、明确负责人、100–300 份提交能在可接受时间内审核</td><td>没有真实任务或没人审核，后面的用户数据没有意义</td></tr>
+                <tr><td><b>② 质量</b></td><td>采纳率、实际使用率、返修率、机构是否愿意继续</td><td>采纳低是任务设计问题；采纳高但使用低，是高级投稿箱</td></tr>
+                <tr><td><b>③ 成本</b></td><td>每份有效成果的审核分钟数、每份被使用成果的综合成本</td><td>没有机构或个人承担审核成本，规模越大越不可信</td></tr>
+                <tr><td><b>④ 需求</b></td><td>首次完成率、90 天回访率、一次性高价值参与比例</td><td>回访低就承认这可能是低频工具，不要用游戏硬拉</td></tr>
+                <tr><td><b>⑤ 信任与影响</b></td><td>官方/演示混淆、投诉、捐赠挤出、10% 成果抽查、受益方反馈</td><td>信任或安全出问题，应立即停止相关展示或任务</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section-sub">7. 实验设计：不要一上来做 A/B</div>
+          <p class="prose">在供给和审核还没跑通之前，A/B 测试只会优化一个还不存在的产品。早期应该先做任务队列分析：按任务类型、机构、审核人拆开看采纳率、使用率和审核时间，找到“哪类任务既真实、又有人审、还有人用”。</p>
+          <p class="prose">有一定量之后，再做对比：地图 + 每周推荐 vs 只有地图；小队限时活动 vs 单人参与；3 分钟任务 vs 10 分钟任务；展示真实使用结果 vs 只展示游戏奖励。主指标是“每 100 个用户产生的、被确认且被使用的有效行动”，同时看机构审核时间、成果质量、官方/演示混淆和官方捐赠变化。</p>
+          <p class="prose">样本量不足时，不要做按钮级 A/B，也不要用 7 天数据下结论。至少跟到 90 天，做 10% 的采纳成果抽查，并访谈机构和受益方。还要问一句反事实：如果没有 CITY BLOOM，机构本来会不会做这件事？用户本来会不会捐款或参加线下活动？如果答案都是“会”，产品可能只是多了一层入口，而不是新增了公益价值。</p>
+
+          <div class="callout forest" style="margin-top:18px">
+            <p class="callout-k">核心判断标准</p>
+            <p><strong>有多少用户完成了经过机构确认、并且真正被项目采用的公益行动。</strong> 同时结合机构审核效率、项目实际进展和用户持续参与情况判断。如果参与增加却没有有效成果，或者机构需要投入大量额外人力才能维持任务运作，产品仍然没有真正解决公益参与的问题。</p>
+          </div>
+
+          <div class="callout" style="margin-top:12px">
+            <p class="callout-k">当前 Demo 的边界</p>
+            <p>当前页面里的项目、机构、金额、审核结果、团队贡献和小红花都是种子数据或演示状态。它们只能检查页面是否讲得通，不能当作真实效果。要判断产品是否成立，必须把演示数据和真实试点数据分开。</p>
+          </div>
+        </section>
+
+        <section class="chapter reveal" id="demo">
+          <div class="chapter-head">
+            <div class="chapter-no">05</div>
+            <div>
+              <p class="chapter-kicker">LIVE DEMO</p>
+              <h2>四页，放在<br><em>一个入口里。</em></h2>
+            </div>
+          </div>
+          <p class="lead">城市、 小队、家园、我的，四个页面构成一个完整的公益参与体验。当前 Demo 为静态演示，所有项目、机构、金额与审核结果均为示意数据。</p>
+
+          <div class="demo-band">
+            <div class="demo-head">
+              <div>
+                <h2>现在，<em>打开看看。</em></h2>
+                <p>在线体验 CITY BLOOM 的城市地图、项目详情、任务审核、好友小队、家园与个人档案。</p>
+              </div>
+              <div class="demo-actions">
+                <a class="btn btn-clay" href="https://elugnydw.github.io/city-bloom/" target="_blank" rel="noopener">打开完整 Demo <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a class="btn btn-ghost" href="https://github.com/Elugnydw/city-bloom" target="_blank" rel="noopener">查看源码</a>
+              </div>
+            </div>
+            <div class="demo-frame">
+              <iframe src="./index.html" title="CITY BLOOM 在线演示" loading="lazy"></iframe>
+            </div>
+            <div class="demo-note">
+              <span>嵌入的是当前静态演示。若浏览器限制 iframe，请使用上方按钮在新窗口打开。</span>
+              <span><a href="https://elugnydw.github.io/city-bloom/" target="_blank" rel="noopener">elugnydw.github.io/city-bloom</a></span>
+            </div>
+          </div>
+
+          <div class="shot-wall" style="margin-top:18px">
+            <figure class="figure" data-lightbox="./preview/01-city-map.png">
+              <img src="./preview/01-city-map.png" alt="城市地图">
+              <figcaption>城市 · 深圳十区 / 项目发现</figcaption>
+            </figure>
+            <figure class="figure" data-lightbox="./preview/09-profile.png">
+              <img src="./preview/09-profile.png" alt="我的公益档案">
+              <figcaption>我的 · 三类贡献 / 审核记录</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="summary reveal" id="summary">
+          <p class="eyebrow">IN THE END</p>
+          <h2>CITY BLOOM 希望改变的，<br><em>不是用户是否愿意捐款，<br>而是人们参与公益的方式。</em></h2>
+          <p>通过城市地图降低需求发现成本，通过小型任务降低行动门槛，通过机构核验和项目反馈建立信任，再通过好友小队与虚拟家园帮助用户保持参与。</p>
+          <p>它的价值不在于把公益变成一场游戏，而在于让原本可能被忽略的时间、技能和日常行动，也有机会转化为真实的社会帮助。</p>
+          <p class="signature">让公益不再只有捐款这一种入口，<br>让每个人都能从自己做得到的一件小事开始。</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-row">
+      <div>
+        <div class="foot-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 42 42" fill="none">
+              <path d="M8 36V16l13-9 13 9v20" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M21 36V25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M21 29c0-5 3-8 8-8 0 5-3 8-8 8Z" fill="#e98263"/>
+              <path d="M21 32c-5 0-8-3-8-8 5 0 8 3 8 8Z" fill="#f2b544"/>
+              <circle cx="21" cy="21" r="2.4" fill="#f6efdc"/>
+            </svg>
+          </span>
+          <div><b>CITY BLOOM</b><span>城市共益 · 产品方案</span></div>
+        </div>
+        <p class="foot-note">这是一个产品概念演示。项目、机构、金额、照片、审核结果、小红花与腾讯公益接入均为演示或待接入状态。页面不提供真实支付、筹款或官方公益记录。</p>
+      </div>
+      <div class="foot-links">
+        <a href="#logic">一页看懂</a>
+        <a href="#needs">核心需求</a>
+        <a href="#mechanism">配套机制</a>
+        <a href="#tencent">腾讯公益</a>
+        <a href="#evaluation">效果验证</a>
+        <a href="https://github.com/Elugnydw/city-bloom" target="_blank" rel="noopener">源码</a>
+        <a href="https://elugnydw.github.io/city-bloom/" target="_blank" rel="noopener">Demo</a>
+      </div>
+    </div>
+    <div class="foot-meta" style="margin-top:14px">
+      <b>产品方案 · 2026 · 深圳</b><br>
+      城市共益 · 让一件小事被看见
+    </div>
+  </div>
+</footer>
+
+<button class="backtop" type="button" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图">
+  <button type="button" aria-label="关闭大图" id="lightboxClose">×</button>
+  <img id="lightboxImage" alt="">
+  <span class="lb-caption">点击图片或按 Esc 关闭</span>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+
+// Image lightbox
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const lightboxClose = document.getElementById('lightboxClose');
+function openLightbox(src, alt){
+  if(!src) return;
+  lightboxImage.src = src;
+  lightboxImage.alt = alt || '';
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  lightboxImage.src = '';
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('[data-lightbox]').forEach(function(el){
+  el.addEventListener('click', function(){ openLightbox(el.getAttribute('data-lightbox'), el.querySelector('img')?.alt); });
+});
+lightboxClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', function(e){ if(e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+
+// Reveal
+const revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){ if(entry.isIntersecting){ entry.target.classList.add('in'); revealObserver.unobserve(entry.target); } });
+  }, {threshold:.08, rootMargin:'0px 0px -40px 0px'});
+  revealEls.forEach(function(el){ revealObserver.observe(el); });
+} else {
+  revealEls.forEach(function(el){ el.classList.add('in'); });
+}
+
+// Sidebar active section
+const sideLinks = Array.from(document.querySelectorAll('.side-nav a'));
+const sections = sideLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+function updateActive(){
+  let current = sections[0];
+  const y = window.scrollY + 130;
+  sections.forEach(function(sec){ if(sec.offsetTop <= y) current = sec; });
+  sideLinks.forEach(function(a){ a.classList.toggle('is-active', a.getAttribute('href') === '#' + current.id); });
+}
+window.addEventListener('scroll', updateActive, {passive:true});
+updateActive();
+
+// Back to top
+const backtop = document.querySelector('.backtop');
+window.addEventListener('scroll', function(){ backtop.classList.toggle('show', window.scrollY > 560); }, {passive:true});
+backtop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+</script>
+</body>
+</html>
